@@ -1,19 +1,19 @@
 # AgentCode Docs
 
 ```
-  ██╗     ██╗   ██╗███╗   ███╗██╗███╗   ██╗ █████╗
-  ██║     ██║   ██║████╗ ████║██║████╗  ██║██╔══██╗
-  ██║     ██║   ██║██╔████╔██║██║██╔██╗ ██║███████║
-  ██║     ██║   ██║██║╚██╔╝██║██║██║╚██╗██║██╔══██║
-  ███████╗╚██████╔╝██║ ╚═╝ ██║██║██║ ╚████║██║  ██║
-  ╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝
+   █████╗  ██████╗ ███████╗███╗   ██╗████████╗ ██████╗ ██████╗ ██████╗ ███████╗
+  ██╔══██╗██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝██╔════╝██╔═══██╗██╔══██╗██╔════╝
+  ███████║██║  ███╗█████╗  ██╔██╗ ██║   ██║   ██║     ██║   ██║██║  ██║█████╗
+  ██╔══██║██║   ██║██╔══╝  ██║╚██╗██║   ██║   ██║     ██║   ██║██║  ██║██╔══╝
+  ██║  ██║╚██████╔╝███████╗██║ ╚████║   ██║   ╚██████╗╚██████╔╝██████╔╝███████╗
+  ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝
 ```
 
-Documentation for **AgentCode** — automatic REST API for Laravel. Built for the AI era: register a model, get full CRUD, auth, validation, and querying with zero boilerplate.
+**The right way AI agents write code.** Documentation for AgentCode — automatic REST APIs for Laravel, Rails, and AdonisJS.
 
 ---
 
-[**📖 Read the documentation**](https://startsoft-dev.github.io/agentcode-docs/)
+[**Read the documentation**](https://agent-code.dev)
 
 ---
 
@@ -21,35 +21,18 @@ Documentation for **AgentCode** — automatic REST API for Laravel. Built for th
 
 | Package | Description |
 |--------|-------------|
-| [**agentcode-server**](https://github.com/startsoft-dev/agentcode-server) | Laravel package — automatic REST API generation |
-| [**agentcode-client**](https://github.com/startsoft-dev/agentcode-client) | React / React Native client for AgentCode APIs |
+| [**server-laravel**](https://github.com/agentcode-dev/server-laravel) | Laravel package — `startsoft/agentcode` |
+| [**server-rails**](https://github.com/agentcode-dev/server-rails) | Rails gem — `agentcode-rails` |
+| [**server-adonisjs**](https://github.com/agentcode-dev/server-adonisjs) | AdonisJS package — `@startsoft/agentcode-adonis` |
+| [**client-react**](https://github.com/agentcode-dev/client-react) | React / React Native client — `@startsoft/agentcode` |
+| [**docs**](https://github.com/agentcode-dev/docs) | This documentation site |
 
 ---
 
-This site is built with [Docusaurus](https://docusaurus.io/).
-
-### Installation
+Built with [Docusaurus](https://docusaurus.io/).
 
 ```bash
-yarn
+npm install
+npm start       # local dev
+npm run build   # production build
 ```
-
-### Local Development
-
-```bash
-yarn start
-```
-
-### Build
-
-```bash
-yarn build
-```
-
-### Deployment (GitHub Pages)
-
-1. **Settings → Pages** → set **Source** to **GitHub Actions**
-2. Push to `main` — the workflow in `.github/workflows/deploy.yml` builds and deploys.
-3. Live at `https://<owner>.github.io/agentcode-docs/`
-
-Manual deploy: `GIT_USER=<username> yarn deploy` or `USE_SSH=true yarn deploy`.
