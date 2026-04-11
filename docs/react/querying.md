@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Querying
 
-This is for the `@agentcode/agentcode` React client library. All query options work with `useModelIndex`, `useModelShow`, and `useModelTrashed`.
+This is for the `@agentcode-dev/agentcode-react` React client library. All query options work with `useModelIndex`, `useModelShow`, and `useModelTrashed`.
 
 ## Query Options
 
@@ -58,7 +58,7 @@ Filters are reactive. When the filter values change, TanStack Query automaticall
 
 ```tsx title="src/components/FilterablePosts.tsx"
 import { useState } from 'react';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function FilterablePosts() {
   const [status, setStatus] = useState('all');
@@ -117,7 +117,7 @@ function FilterablePosts() {
 import React, { useState } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function FilterablePosts() {
   const [status, setStatus] = useState('all');
@@ -210,7 +210,7 @@ Multiple sort fields are comma-separated in a single string. The server applies 
 
 ```tsx title="src/components/SortablePostsTable.tsx"
 import { useState } from 'react';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function SortablePostsTable() {
   const [sortField, setSortField] = useState('created_at');
@@ -275,7 +275,7 @@ function SortablePostsTable() {
 ```tsx title="src/components/SortablePostsTable.tsx"
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function SortablePostsTable() {
   const [sortField, setSortField] = useState('created_at');
@@ -358,7 +358,7 @@ The fields that are searched depend on your Laravel backend configuration. Typic
 
 ```tsx title="src/components/SearchablePosts.tsx"
 import { useState, useEffect } from 'react';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function SearchablePosts() {
   const [search, setSearch] = useState('');
@@ -408,7 +408,7 @@ function SearchablePosts() {
 ```tsx title="src/components/SearchablePosts.tsx"
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, FlatList } from 'react-native';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function SearchablePosts() {
   const [search, setSearch] = useState('');
@@ -483,7 +483,7 @@ Pagination metadata is extracted from response **headers**, not the response bod
 
 ```tsx title="src/components/PaginatedPosts.tsx"
 import { useState } from 'react';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function PaginatedPosts() {
   const [page, setPage] = useState(1);
@@ -541,7 +541,7 @@ function PaginatedPosts() {
 ```tsx title="src/components/PaginatedPosts.tsx"
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function PaginatedPosts() {
   const [page, setPage] = useState(1);
@@ -654,7 +654,7 @@ Here is a complete component that brings together filtering, sorting, search, pa
 
 ```tsx title="src/components/AdvancedPostsList.tsx"
 import { useState, useEffect } from 'react';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function AdvancedPostsList() {
   // Search with debounce
@@ -806,7 +806,7 @@ function AdvancedPostsList() {
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, FlatList } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
-import { useModelIndex } from '@agentcode/agentcode';
+import { useModelIndex } from '@agentcode-dev/agentcode-react';
 
 function AdvancedPostsList() {
   // Search with debounce

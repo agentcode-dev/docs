@@ -14,7 +14,7 @@ Multi-tenancy is configured via [Route Groups](./route-groups). Use a `tenant` r
 Enable multi-tenancy by adding a `tenant` route group in `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   routeGroups: {
@@ -99,7 +99,7 @@ This middleware handles URL-prefix-based tenant resolution:
 4. Sets `ctx.organization` for downstream controllers and policies
 
 ```ts
-import ResolveOrganizationFromRoute from '@agentcode/agentcode-adonis/middleware/resolve_organization_from_route'
+import ResolveOrganizationFromRoute from '@agentcode-dev/agentcode-adonisjs/middleware/resolve_organization_from_route'
 ```
 
 If the organization is not found, a `404` is returned. If the user does not belong to the organization, a `404` is returned (to avoid leaking the existence of organizations).
@@ -115,7 +115,7 @@ This middleware handles subdomain-based tenant resolution:
 5. Sets `ctx.organization` for downstream consumers
 
 ```ts
-import ResolveOrganizationFromSubdomain from '@agentcode/agentcode-adonis/middleware/resolve_organization_from_subdomain'
+import ResolveOrganizationFromSubdomain from '@agentcode-dev/agentcode-adonisjs/middleware/resolve_organization_from_subdomain'
 ```
 
 If the user does not belong to the organization in subdomain mode, a `403` is returned.
@@ -128,7 +128,7 @@ The `BelongsToOrganization` mixin provides automatic organization scoping at the
 import { compose } from '@adonisjs/core/helpers'
 import { BaseModel, column, belongsTo } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import Organization from '#models/organization'
 
 export default class Post extends compose(BaseModel, BelongsToOrganization) {

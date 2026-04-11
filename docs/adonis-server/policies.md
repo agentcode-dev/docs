@@ -12,7 +12,7 @@ AgentCode uses a policy-based authorization system that automatically checks per
 The `ResourcePolicy` class provides default implementations for all CRUD authorization methods. Each method checks whether the authenticated user holds the required permission string:
 
 ```ts title="app/policies/post_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -76,7 +76,7 @@ The `HasPermissions` mixin is applied to your **User** model and provides the `h
 import { compose } from '@adonisjs/core/helpers'
 import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
-import { HasPermissions } from '@agentcode/agentcode-adonis/mixins/has_permissions'
+import { HasPermissions } from '@agentcode-dev/agentcode-adonisjs/mixins/has_permissions'
 import UserRole from '#models/user_role'
 
 export default class User extends compose(BaseModel, HasPermissions) {
@@ -154,7 +154,7 @@ The `permissions` property can be either a JSON string or a plain array of permi
 Extend `ResourcePolicy` to add custom authorization logic. Override any method to implement your own checks:
 
 ```ts title="app/policies/post_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -211,7 +211,7 @@ Policies control which attributes are visible and writable on a per-user basis t
 Returns an array of attribute names that should be **hidden** from API responses for this user. These are merged with the base hidden columns (`password`, `rememberToken`, etc.) and any `$additionalHiddenColumns` on the model.
 
 ```ts title="app/policies/user_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class UserPolicy extends ResourcePolicy {
   static resourceSlug = 'users'

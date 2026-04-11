@@ -154,7 +154,7 @@ When multi-tenancy is enabled:
 Configure nested operations in `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   nested: {

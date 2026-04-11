@@ -155,7 +155,7 @@ node ace agentcode:blueprint --dir=.agentcode/blueprints
 From the spec above, `contract_policy.ts` contains **active, working code**:
 
 ```ts title="app/policies/contract_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class ContractPolicy extends ResourcePolicy {
   static resourceSlug = 'contracts'

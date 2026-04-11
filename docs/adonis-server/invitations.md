@@ -148,7 +148,7 @@ Accepts an invitation using a token. This is a public endpoint (no organization 
 The `OrganizationInvitation` model represents an invitation record:
 
 ```ts
-import OrganizationInvitation from '@agentcode/agentcode-adonis/models/organization_invitation'
+import OrganizationInvitation from '@agentcode-dev/agentcode-adonisjs/models/organization_invitation'
 ```
 
 ### Columns
@@ -244,7 +244,7 @@ When set to `null` (default), all organization members can create invitations.
 ## Configuration
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   invitations: {

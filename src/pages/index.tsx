@@ -36,7 +36,7 @@ const SERVER_TABS: TabDef<ServerFramework>[] = [
 const INSTALL_COMMANDS: Record<ServerFramework, string> = {
   laravel: 'composer require agentcode/agentcode',
   rails: 'bundle add agentcode-rails',
-  adonis: 'npm install @agentcode/agentcode-adonis',
+  adonis: 'npm install @agentcode-dev/agentcode-adonisjs',
 };
 
 const MODEL_FILES: Record<ServerFramework, string> = {
@@ -506,8 +506,8 @@ function AdonisModelCode() {
     <>
       <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-cn">BaseModel</span>, <span className="lp-cn">column</span>, <span className="lp-cn">belongsTo</span>, <span className="lp-cn">hasMany</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@adonisjs/lucid/orm'</span></span>
       <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-fn">compose</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@adonisjs/core/helpers'</span></span>
-      <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-cn">HasAgentCode</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@agentcode/agentcode-adonis/mixins/has_agentcode'</span></span>
-      <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-cn">HasValidation</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@agentcode/agentcode-adonis/mixins/has_validation'</span></span>
+      <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-cn">HasAgentCode</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@agentcode-dev/agentcode-adonisjs/mixins/has_agentcode'</span></span>
+      <span className="lp-line"><span className="lp-kw">import</span> {'{'} <span className="lp-cn">HasValidation</span> {'}'} <span className="lp-kw">from</span> <span className="lp-str">'@agentcode-dev/agentcode-adonisjs/mixins/has_validation'</span></span>
       <span className="lp-line"> </span>
       <span className="lp-line"><span className="lp-kw">export default class</span> <span className="lp-cn">Post</span> <span className="lp-kw">extends</span> <span className="lp-fn">compose</span>(<span className="lp-cn">BaseModel</span>, <span className="lp-cn">HasAgentCode</span>, <span className="lp-cn">HasValidation</span>) {'{'}</span>
       <span className="lp-line">  <span className="lp-fn">@column</span>({'{'} <span className="lp-var">isPrimary</span>: <span className="lp-kw">true</span> {'}'}) <span className="lp-kw">declare</span> <span className="lp-var">id</span>: <span className="lp-cn">number</span></span>

@@ -12,7 +12,7 @@ Route groups let you register the same models under multiple URL prefixes, each 
 Define route groups in `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   models: {

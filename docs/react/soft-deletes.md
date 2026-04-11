@@ -15,7 +15,7 @@ Hooks for the full soft-delete lifecycle — list trashed items, restore them, o
 Fetch soft-deleted records. Accepts the same query options as `useModelIndex` (filters, sorts, pagination, search, includes).
 
 ```tsx title="src/hooks/useModelTrashed.ts"
-import { useModelTrashed } from '@agentcode/agentcode';
+import { useModelTrashed } from '@agentcode-dev/agentcode-react';
 
 const { data: response, isLoading } = useModelTrashed('posts', {
   sort: '-deleted_at',
@@ -35,7 +35,7 @@ const pagination = response?.pagination;
 Restore a soft-deleted record. Clears the `deleted_at` timestamp and makes the record visible again.
 
 ```tsx title="src/hooks/useModelRestore.ts"
-import { useModelRestore } from '@agentcode/agentcode';
+import { useModelRestore } from '@agentcode-dev/agentcode-react';
 
 const restore = useModelRestore('posts');
 
@@ -57,7 +57,7 @@ restore.mutate(postId, {
 Permanently delete a record from the database. This cannot be undone.
 
 ```tsx title="src/hooks/useModelForceDelete.ts"
-import { useModelForceDelete } from '@agentcode/agentcode';
+import { useModelForceDelete } from '@agentcode-dev/agentcode-react';
 
 const forceDelete = useModelForceDelete('posts');
 
@@ -87,7 +87,7 @@ import {
   useModelTrashed,
   useModelRestore,
   useModelForceDelete,
-} from '@agentcode/agentcode';
+} from '@agentcode-dev/agentcode-react';
 
 function TrashManager() {
   const [page, setPage] = useState(1);
@@ -201,7 +201,7 @@ import {
   useModelTrashed,
   useModelRestore,
   useModelForceDelete,
-} from '@agentcode/agentcode';
+} from '@agentcode-dev/agentcode-react';
 
 function TrashManager() {
   const [page, setPage] = useState(1);
@@ -332,7 +332,7 @@ The regular `useModelDelete` hook performs a soft delete (moves to trash). Combi
 <TabItem value="web" label="React (Web)" default>
 
 ```tsx title="src/components/PostActions.tsx"
-import { useModelDelete, useModelTrashed, useModelRestore } from '@agentcode/agentcode';
+import { useModelDelete, useModelTrashed, useModelRestore } from '@agentcode-dev/agentcode-react';
 
 function PostActions({ post }) {
   const softDelete = useModelDelete('posts');
@@ -362,7 +362,7 @@ function PostActions({ post }) {
 ```tsx title="src/components/PostActions.tsx"
 import React from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
-import { useModelDelete, useModelTrashed, useModelRestore } from '@agentcode/agentcode';
+import { useModelDelete, useModelTrashed, useModelRestore } from '@agentcode-dev/agentcode-react';
 
 function PostActions({ post }) {
   const softDelete = useModelDelete('posts');

@@ -45,7 +45,7 @@ Generates a complete AgentCode-ready model file and its corresponding database m
 Generates a policy class that extends `ResourcePolicy`:
 
 ```ts title="app/policies/post_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -235,8 +235,8 @@ import { column, belongsTo } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import { compose } from '@adonisjs/core/helpers'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import User from '#models/user'
 
 export default class BlogPost extends compose(AgentCodeModel, BelongsToOrganization) {

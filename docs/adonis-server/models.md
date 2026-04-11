@@ -12,7 +12,7 @@ AgentCode models are standard AdonisJS Lucid models enhanced with declarative st
 The recommended way to create AgentCode models is to extend `AgentCodeModel` — a pre-composed base class that includes all the core mixins you need:
 
 ```ts title="app/models/post.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column } from '@adonisjs/lucid/orm'
 
 export default class Post extends AgentCodeModel {
@@ -44,10 +44,10 @@ You no longer need to manually compose these mixins on every model.
 These mixins are **not** included in `AgentCodeModel` because they require additional database columns or relationships. Add them via `compose()` on top of `AgentCodeModel`:
 
 ```ts title="app/models/invoice.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 
 export default class Invoice extends compose(AgentCodeModel, HasAuditTrail, BelongsToOrganization) {
   // ...
@@ -66,7 +66,7 @@ export default class Invoice extends compose(AgentCodeModel, HasAuditTrail, Belo
 You can publish a customizable base class to your application:
 
 ```ts title="app/models/agentcode_model.ts"
-import BaseAgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import BaseAgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class AgentCodeModel extends BaseAgentCodeModel {
   // Add application-wide concerns here
@@ -86,8 +86,8 @@ For advanced use cases, AdonisJS's `compose()` helper lets you mix-and-match ind
 ```ts title="app/models/post.ts"
 import { BaseModel } from '@adonisjs/lucid/orm'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAgentCode } from '@agentcode/agentcode-adonis/mixins/has_agentcode'
-import { HasValidation } from '@agentcode/agentcode-adonis/mixins/has_validation'
+import { HasAgentCode } from '@agentcode-dev/agentcode-adonisjs/mixins/has_agentcode'
+import { HasValidation } from '@agentcode-dev/agentcode-adonisjs/mixins/has_validation'
 
 export default class Post extends compose(BaseModel, HasAgentCode, HasValidation) {
   // Model definition...
@@ -105,9 +105,9 @@ import { DateTime } from 'luxon'
 import { column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import User from '#models/user'
 import Comment from '#models/comment'
 
@@ -212,7 +212,7 @@ The core mixin that adds all the static DSL properties for the AgentCode REST AP
 **Included in AgentCodeModel** — no need to add manually.
 
 ```ts title="app/models/post.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
   static $allowedFilters = ['status', 'user_id']
@@ -239,7 +239,7 @@ Adds VineJS type/format validation to your model via the `validateForAction()` s
 
 ```ts title="app/models/post.ts"
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
   static $validationSchema = {
@@ -264,10 +264,10 @@ Adds role-based permission checking to the **User** model. AgentCode uses this m
 
 ```ts title="app/models/user.ts"
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
-import { HasPermissions } from '@agentcode/agentcode-adonis/mixins/has_permissions'
+import { HasPermissions } from '@agentcode-dev/agentcode-adonisjs/mixins/has_permissions'
 import UserRole from '#models/user_role'
 
 export default class User extends compose(AgentCodeModel, HasPermissions) {
@@ -291,8 +291,8 @@ Automatically records changes to your model in an audit log. Uses Lucid model ho
 
 ```ts title="app/models/user.ts"
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class User extends compose(AgentCodeModel, HasAuditTrail) {
   static $auditExclude = ['password', 'remember_token', 'api_token']
@@ -311,9 +311,9 @@ Automatically generates a UUID for the model when it is created. The mixin hooks
 
 ```ts title="app/models/invoice.ts"
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column } from '@adonisjs/lucid/orm'
-import { HasUuid } from '@agentcode/agentcode-adonis/mixins/has_uuid'
+import { HasUuid } from '@agentcode-dev/agentcode-adonisjs/mixins/has_uuid'
 
 export default class Invoice extends compose(AgentCodeModel, HasUuid) {
   @column()
@@ -336,7 +336,7 @@ table.uuid('uuid').unique().nullable()
 Automatically applies a global scope to the model based on a naming convention. When this mixin is used, AgentCode looks for a scope class at `app/models/scopes/{model_name}_scope.ts` and applies it if found.
 
 ```ts title="app/models/post.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
   // Automatically loads app/models/scopes/post_scope.ts (if it exists)
@@ -357,10 +357,10 @@ Provides multi-tenant organization scoping. This mixin automatically filters all
 
 ```ts title="app/models/post.ts"
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column, belongsTo } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import Organization from '#models/organization'
 
 export default class Post extends compose(AgentCodeModel, BelongsToOrganization) {
@@ -383,7 +383,7 @@ See the [Multi-Tenancy](./multi-tenancy) page for full details on organization s
 Controls which columns are hidden from API responses. This mixin provides multiple layers of column visibility control: base defaults, model-level configuration, and policy-based per-user hiding.
 
 ```ts title="app/models/user.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class User extends AgentCodeModel {
   static $additionalHiddenColumns = ['api_token', 'stripe_id']
@@ -402,7 +402,7 @@ export default class User extends AgentCodeModel {
 Override `agentcodeComputedAttributes()` in your model to add virtual (computed) attributes to API responses. These attributes are not database columns — they are calculated at runtime and merged into the serialized output.
 
 ```ts title="app/models/contract.ts"
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 import { differenceInDays } from 'date-fns'
@@ -429,7 +429,7 @@ Do **not** override `serializeWithHidden()` directly. Use `agentcodeComputedAttr
 Computed attributes can be controlled per-role via policy:
 
 ```ts title="app/policies/contract_policy.ts"
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class ContractPolicy extends ResourcePolicy {
   hiddenAttributesForShow(user: any): string[] {
@@ -446,7 +446,7 @@ You can also use `permittedAttributesForShow()` to whitelist which attributes (i
 Models are registered in `config/agentcode.ts`. The key becomes the URL slug and the permission prefix:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   models: {

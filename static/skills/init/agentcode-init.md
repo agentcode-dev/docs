@@ -205,8 +205,8 @@ rails db:migrate
 ### AdonisJS
 
 ```bash
-npm install @agentcode/agentcode-adonis
-node ace configure @agentcode/agentcode-adonis
+npm install @agentcode-dev/agentcode-adonisjs
+node ace configure @agentcode-dev/agentcode-adonisjs
 node ace migration:run
 ```
 
@@ -214,7 +214,7 @@ If the user requested a React frontend:
 
 ```bash
 # In the frontend directory or a separate React project
-npm install @agentcode/agentcode @tanstack/react-query axios
+npm install @agentcode-dev/agentcode-react @tanstack/react-query axios
 ```
 
 Tell the user what was installed and confirm the database was migrated.
@@ -442,8 +442,8 @@ Request
 |----------|---------|-----------------|
 | Laravel | `agentcode/agentcode` | `composer require agentcode/agentcode` |
 | Rails | `agentcode-rails` | `bundle add agentcode-rails` |
-| AdonisJS | `@agentcode/agentcode-adonis` | `npm install @agentcode/agentcode-adonis` |
-| React | `@agentcode/agentcode` | `npm install @agentcode/agentcode` |
+| AdonisJS | `@agentcode-dev/agentcode-adonisjs` | `npm install @agentcode-dev/agentcode-adonisjs` |
+| React | `@agentcode-dev/agentcode-react` | `npm install @agentcode-dev/agentcode-react` |
 
 ### Feature Summary (28 features)
 
@@ -684,7 +684,7 @@ end
 
 ```typescript
 // config/agentcode.ts
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   models: {
@@ -705,7 +705,7 @@ import {
   useModelStore,
   useModelUpdate,
   useModelDelete,
-} from '@agentcode/agentcode';
+} from '@agentcode-dev/agentcode-react';
 
 // Setup — call once at app initialization
 configureApi({ baseURL: import.meta.env.VITE_API_URL });
@@ -737,10 +737,10 @@ import {
   useModelTrashed,
   useModelRestore,
   useModelForceDelete,
-} from '@agentcode/agentcode';
+} from '@agentcode-dev/agentcode-react';
 
 // Nested operations (atomic multi-model transactions)
-import { useNestedOperations } from '@agentcode/agentcode';
+import { useNestedOperations } from '@agentcode-dev/agentcode-react';
 ```
 
 ### Testing Conventions

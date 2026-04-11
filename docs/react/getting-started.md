@@ -16,7 +16,7 @@ The AgentCode React client provides TanStack Query hooks for every server endpoi
 ## Installation
 
 ```bash title="terminal"
-npm install @agentcode/agentcode @tanstack/react-query axios
+npm install @agentcode-dev/agentcode-react @tanstack/react-query axios
 ```
 
 ## Setup
@@ -26,7 +26,7 @@ npm install @agentcode/agentcode @tanstack/react-query axios
 Point the client to your Laravel backend:
 
 ```tsx title="src/config.ts"
-import { configureApi } from '@agentcode/agentcode';
+import { configureApi } from '@agentcode-dev/agentcode-react';
 
 configureApi({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
@@ -49,7 +49,7 @@ configureApi({
 ### 2. Wrap your app with providers
 
 ```tsx title="src/App.tsx"
-import { AuthProvider } from '@agentcode/agentcode';
+import { AuthProvider } from '@agentcode-dev/agentcode-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const queryClient = new QueryClient();
@@ -68,7 +68,7 @@ function App() {
 ### 3. Start using hooks
 
 ```tsx title="src/components/PostsList.tsx"
-import { useModelIndex, useModelStore } from '@agentcode/agentcode';
+import { useModelIndex, useModelStore } from '@agentcode-dev/agentcode-react';
 
 function PostsList() {
   const { data: response, isLoading } = useModelIndex('posts', {
@@ -190,7 +190,7 @@ import type {
   NestedOperation,
   Invitation,
   InvitationStatus,
-} from '@agentcode/agentcode';
+} from '@agentcode-dev/agentcode-react';
 ```
 
 ## Next Steps

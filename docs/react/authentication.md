@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # Authentication
 
-AgentCode provides a complete authentication and organization management flow for React applications via a set of dedicated hooks. This page covers every auth-related hook in the `@agentcode/agentcode` library, including `useAuth`, `useOrganization`, `useOwner`, and `useOrganizationExists`.
+AgentCode provides a complete authentication and organization management flow for React applications via a set of dedicated hooks. This page covers every auth-related hook in the `@agentcode-dev/agentcode-react` library, including `useAuth`, `useOrganization`, `useOwner`, and `useOrganizationExists`.
 
 ## useAuth()
 
@@ -69,7 +69,7 @@ A full login page with loading state and error handling:
 <TabItem value="web" label="React (Web)" default>
 
 ```tsx title="src/pages/LoginPage.tsx"
-import { useAuth } from '@agentcode/agentcode';
+import { useAuth } from '@agentcode-dev/agentcode-react';
 import { useState } from 'react';
 
 function LoginPage() {
@@ -127,7 +127,7 @@ function LoginPage() {
 <TabItem value="native" label="React Native">
 
 ```tsx title="src/pages/LoginPage.tsx"
-import { useAuth } from '@agentcode/agentcode';
+import { useAuth } from '@agentcode-dev/agentcode-react';
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -238,7 +238,7 @@ Returns the current organization slug. The hook resolves the slug using the foll
 2. **localStorage fallback** -- Falls back to the `organization_slug` key in `localStorage`.
 
 ```tsx title="src/hooks/useOrganization.ts"
-import { useOrganization } from '@agentcode/agentcode';
+import { useOrganization } from '@agentcode-dev/agentcode-react';
 
 const organization = useOrganization();
 // Returns: 'acme-corp' or null
@@ -419,7 +419,7 @@ function CreateOrgForm() {
 ```tsx title="src/components/CreateOrgForm.tsx"
 import { useState } from 'react';
 import { View, Text, TextInput, ActivityIndicator } from 'react-native';
-import { useOrganizationExists } from '@agentcode/agentcode';
+import { useOrganizationExists } from '@agentcode-dev/agentcode-react';
 
 function CreateOrgForm() {
   const [slug, setSlug] = useState('');
@@ -495,7 +495,7 @@ function ProtectedRoute({ children }) {
 ```tsx title="src/components/ProtectedRoute.tsx"
 import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAuth, useOrganization } from '@agentcode/agentcode';
+import { useAuth, useOrganization } from '@agentcode-dev/agentcode-react';
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
@@ -564,7 +564,7 @@ function OrgSwitcher({ organizations }) {
 ```tsx title="src/components/OrgSwitcher.tsx"
 import { Text, TouchableOpacity, FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useAuth } from '@agentcode/agentcode';
+import { useAuth } from '@agentcode-dev/agentcode-react';
 
 function OrgSwitcher({ organizations }) {
   const { setOrganization } = useAuth();
@@ -607,7 +607,7 @@ A complete example wiring login, organization selection, and protected content t
 <TabItem value="web" label="React (Web)" default>
 
 ```tsx title="src/App.tsx"
-import { AgentCodeProvider, useAuth, useOrganization, useOwner } from '@agentcode/agentcode';
+import { AgentCodeProvider, useAuth, useOrganization, useOwner } from '@agentcode-dev/agentcode-react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 function App() {
@@ -653,7 +653,7 @@ function Dashboard() {
 <TabItem value="native" label="React Native">
 
 ```tsx title="src/App.tsx"
-import { AgentCodeProvider, useAuth, useOrganization, useOwner } from '@agentcode/agentcode';
+import { AgentCodeProvider, useAuth, useOrganization, useOwner } from '@agentcode-dev/agentcode-react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';

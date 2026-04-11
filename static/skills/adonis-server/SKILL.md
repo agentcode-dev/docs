@@ -79,8 +79,8 @@ AgentCode auto-generates a complete REST API from your model definitions. Here i
 ### Installation
 
 ```bash
-npm install @agentcode/agentcode-adonis
-node ace configure @agentcode/agentcode-adonis
+npm install @agentcode-dev/agentcode-adonisjs
+node ace configure @agentcode-dev/agentcode-adonisjs
 ```
 
 The configure command will:
@@ -103,7 +103,7 @@ After installation, your config file is at `config/agentcode.ts`:
 
 ```ts
 // config/agentcode.ts
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   // Model registration -- slug => async model import
@@ -166,7 +166,7 @@ import { DateTime } from 'luxon'
 import { column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import User from '#models/user'
 import Comment from '#models/comment'
 
@@ -261,7 +261,7 @@ POST /api/:organization/posts
 The recommended way to create AgentCode models is to extend `AgentCodeModel`:
 
 ```ts
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column } from '@adonisjs/lucid/orm'
 
 export default class Post extends AgentCodeModel {
@@ -287,10 +287,10 @@ export default class Post extends AgentCodeModel {
 These are **not** included in `AgentCodeModel` because they require additional database columns or relationships. Add them via `compose()` on top of `AgentCodeModel`:
 
 ```ts
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 
 export default class Invoice extends compose(AgentCodeModel, HasAuditTrail, BelongsToOrganization) {
   // ...
@@ -299,10 +299,10 @@ export default class Invoice extends compose(AgentCodeModel, HasAuditTrail, Belo
 
 | Mixin | Purpose | Import |
 |---|---|---|
-| `HasAuditTrail` | Automatic change logging to `audit_logs` table | `@agentcode/agentcode-adonis/mixins/has_audit_trail` |
-| `HasUuid` | Auto-generated UUID on creation | `@agentcode/agentcode-adonis/mixins/has_uuid` |
-| `BelongsToOrganization` | Multi-tenant organization scoping | `@agentcode/agentcode-adonis/mixins/belongs_to_organization` |
-| `HasPermissions` | Permission checking (User model only) | `@agentcode/agentcode-adonis/mixins/has_permissions` |
+| `HasAuditTrail` | Automatic change logging to `audit_logs` table | `@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail` |
+| `HasUuid` | Auto-generated UUID on creation | `@agentcode-dev/agentcode-adonisjs/mixins/has_uuid` |
+| `BelongsToOrganization` | Multi-tenant organization scoping | `@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization` |
+| `HasPermissions` | Permission checking (User model only) | `@agentcode-dev/agentcode-adonisjs/mixins/has_permissions` |
 
 ### Mixin Details
 
@@ -390,10 +390,10 @@ Role-based permission checking for the **User** model:
 
 ```ts
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
-import { HasPermissions } from '@agentcode/agentcode-adonis/mixins/has_permissions'
+import { HasPermissions } from '@agentcode-dev/agentcode-adonisjs/mixins/has_permissions'
 import UserRole from '#models/user_role'
 
 export default class User extends compose(AgentCodeModel, HasPermissions) {
@@ -418,8 +418,8 @@ Automatic change logging via Lucid hooks (`after:create`, `after:update`, `after
 
 ```ts
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class User extends compose(AgentCodeModel, HasAuditTrail) {
   static $auditExclude = ['password', 'remember_token', 'api_token']
@@ -432,9 +432,9 @@ Auto-generated UUID on creation:
 
 ```ts
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column } from '@adonisjs/lucid/orm'
-import { HasUuid } from '@agentcode/agentcode-adonis/mixins/has_uuid'
+import { HasUuid } from '@agentcode-dev/agentcode-adonisjs/mixins/has_uuid'
 
 export default class Invoice extends compose(AgentCodeModel, HasUuid) {
   @column()
@@ -450,10 +450,10 @@ Multi-tenant organization scoping:
 
 ```ts
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 import { column, belongsTo } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import Organization from '#models/organization'
 
 export default class Post extends compose(AgentCodeModel, BelongsToOrganization) {
@@ -515,7 +515,7 @@ Relationships must be listed in `$allowedIncludes` to be available via `?include
 
 ```ts
 // app/models/agentcode_model.ts
-import BaseAgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import BaseAgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class AgentCodeModel extends BaseAgentCodeModel {
   // Add application-wide concerns here
@@ -529,10 +529,10 @@ For explicit control over which mixins are applied:
 ```ts
 import { BaseModel } from '@adonisjs/lucid/orm'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAgentCode } from '@agentcode/agentcode-adonis/mixins/has_agentcode'
-import { HasValidation } from '@agentcode/agentcode-adonis/mixins/has_validation'
-import { HidableColumns } from '@agentcode/agentcode-adonis/mixins/hidable_columns'
-import { HasAutoScope } from '@agentcode/agentcode-adonis/mixins/has_auto_scope'
+import { HasAgentCode } from '@agentcode-dev/agentcode-adonisjs/mixins/has_agentcode'
+import { HasValidation } from '@agentcode-dev/agentcode-adonisjs/mixins/has_validation'
+import { HidableColumns } from '@agentcode-dev/agentcode-adonisjs/mixins/hidable_columns'
+import { HasAutoScope } from '@agentcode-dev/agentcode-adonisjs/mixins/has_auto_scope'
 
 export default class Post extends compose(BaseModel, HasAgentCode, HasValidation, HidableColumns, HasAutoScope) {
   // Equivalent to extending AgentCodeModel
@@ -547,7 +547,7 @@ export default class Post extends compose(BaseModel, HasAgentCode, HasValidation
 
 ```ts
 // app/policies/post_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -625,7 +625,7 @@ id | userId | organizationId | permissions (JSON)
 Override any method for custom authorization logic:
 
 ```ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -807,7 +807,7 @@ export default class Post extends AgentCodeModel {
 ```ts
 // app/models/article.ts
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Article extends AgentCodeModel {
   static $validationSchema = {
@@ -824,7 +824,7 @@ export default class Article extends AgentCodeModel {
 
 ```ts
 // app/policies/article_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class ArticlePolicy extends ResourcePolicy {
   static resourceSlug = 'articles'
@@ -1158,8 +1158,8 @@ static $exceptActions = ['forceDelete'] // keep trashed and restore, no force-de
 
 ```ts
 import { compose } from '@adonisjs/core/helpers'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class Post extends compose(AgentCodeModel, HasAuditTrail) {
   static $auditExclude = ['password', 'remember_token']
@@ -1181,7 +1181,7 @@ Only dirty fields are recorded on update. No entry if nothing changed.
 ### AuditLog Model
 
 ```ts
-import AuditLog from '@agentcode/agentcode-adonis/models/audit_log'
+import AuditLog from '@agentcode-dev/agentcode-adonisjs/models/audit_log'
 ```
 
 | Column | Type | Description |
@@ -1483,7 +1483,7 @@ Interactive prompts:
 
 ```ts
 // app/policies/{model_name}_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -1992,7 +1992,7 @@ The command stores a `.blueprint-manifest.json` in the blueprints directory that
 The PolicyGenerator creates role-based attribute permission methods:
 
 ```ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -2067,7 +2067,7 @@ When a model is in both `public` and `tenant` groups, you MUST update the policy
 
 ```ts
 // app/policies/category_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class CategoryPolicy extends ResourcePolicy {
   static resourceSlug = 'categories'
@@ -2409,7 +2409,7 @@ test.group('Posts', (group) => {
       .loginAs(user)
       .json({ title: 'Audit Test', content: 'Testing audit' })
 
-    const AuditLog = (await import('@agentcode/agentcode-adonis/models/audit_log')).default
+    const AuditLog = (await import('@agentcode-dev/agentcode-adonisjs/models/audit_log')).default
     const auditLogs = await AuditLog.query().where('auditable_type', 'posts')
     assert.equal(auditLogs.length, 1)
     assert.equal(auditLogs[0].action, 'created')
@@ -2699,8 +2699,8 @@ test.group('Nested Operations', () => {
 **Q: How do I install AgentCode on my AdonisJS project?**
 A: Two commands:
 ```bash
-npm install @agentcode/agentcode-adonis
-node ace configure @agentcode/agentcode-adonis
+npm install @agentcode-dev/agentcode-adonisjs
+node ace configure @agentcode-dev/agentcode-adonisjs
 ```
 Then run `node ace migration:run`.
 
@@ -2889,8 +2889,8 @@ A: Never. It is always set automatically by the framework.
 ### Step 1: Install and Configure
 
 ```bash
-npm install @agentcode/agentcode-adonis
-node ace configure @agentcode/agentcode-adonis
+npm install @agentcode-dev/agentcode-adonisjs
+node ace configure @agentcode-dev/agentcode-adonisjs
 # Select: Enable multi-tenancy, Enable audit trail
 node ace migration:run
 ```
@@ -2899,7 +2899,7 @@ node ace migration:run
 
 ```ts
 // config/agentcode.ts
-import { defineConfig } from '@agentcode/agentcode-adonis'
+import { defineConfig } from '@agentcode-dev/agentcode-adonisjs'
 
 export default defineConfig({
   models: {
@@ -2944,9 +2944,9 @@ import { column, belongsTo, hasMany, manyToMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany, ManyToMany } from '@adonisjs/lucid/types/relations'
 import { compose } from '@adonisjs/core/helpers'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import User from '#models/user'
 import Comment from '#models/comment'
 import Tag from '#models/tag'
@@ -3019,9 +3019,9 @@ import { column, belongsTo } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import { compose } from '@adonisjs/core/helpers'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode-dev/agentcode-adonisjs/mixins/belongs_to_organization'
 import User from '#models/user'
 import Post from '#models/post'
 
@@ -3070,7 +3070,7 @@ export default class Comment extends compose(AgentCodeModel, HasAuditTrail, Belo
 // app/models/category.ts
 import { column } from '@adonisjs/lucid/orm'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Category extends AgentCodeModel {
   @column({ isPrimary: true })
@@ -3105,7 +3105,7 @@ export default class Category extends AgentCodeModel {
 // app/models/tag.ts
 import { column } from '@adonisjs/lucid/orm'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Tag extends AgentCodeModel {
   @column({ isPrimary: true })
@@ -3137,9 +3137,9 @@ import { column, hasMany } from '@adonisjs/lucid/orm'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
 import { compose } from '@adonisjs/core/helpers'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
-import { HasPermissions } from '@agentcode/agentcode-adonis/mixins/has_permissions'
-import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
+import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
+import { HasPermissions } from '@agentcode-dev/agentcode-adonisjs/mixins/has_permissions'
+import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 import UserRole from '#models/user_role'
 
 export default class User extends compose(AgentCodeModel, HasPermissions, HasAuditTrail) {
@@ -3185,7 +3185,7 @@ export default class User extends compose(AgentCodeModel, HasPermissions, HasAud
 
 ```ts
 // app/policies/post_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -3217,7 +3217,7 @@ export default class PostPolicy extends ResourcePolicy {
 
 ```ts
 // app/policies/comment_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class CommentPolicy extends ResourcePolicy {
   static resourceSlug = 'comments'
@@ -3246,7 +3246,7 @@ export default class CommentPolicy extends ResourcePolicy {
 
 ```ts
 // app/policies/category_policy.ts
-import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
 
 export default class CategoryPolicy extends ResourcePolicy {
   static resourceSlug = 'categories'
@@ -3552,7 +3552,7 @@ test.group('Posts CRUD', (group) => {
       .loginAs(user)
       .json({ title: 'Audit Test', content: 'Testing' })
 
-    const AuditLog = (await import('@agentcode/agentcode-adonis/models/audit_log')).default
+    const AuditLog = (await import('@agentcode-dev/agentcode-adonisjs/models/audit_log')).default
     const logs = await AuditLog.query().where('auditable_type', 'posts')
     assert.equal(logs.length, 1)
     assert.equal(logs[0].action, 'created')
