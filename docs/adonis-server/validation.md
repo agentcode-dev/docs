@@ -25,7 +25,7 @@ Define per-field type constraints using VineJS schema builders on your model:
 
 ```ts title="app/models/post.ts"
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@startsoft/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
   static $validationSchema = {
@@ -51,7 +51,7 @@ Do not add `.optional()` or `.nullable()` — presence is controlled by the poli
 Field permissions are defined on the **policy**, not the model. See [Policies — Attribute Permissions](./policies#attribute-permissions) for full details.
 
 ```ts title="app/policies/post_policy.ts"
-import { ResourcePolicy } from '@startsoft/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
@@ -106,7 +106,7 @@ Each field key maps to an array of error messages from VineJS.
 import { DateTime } from 'luxon'
 import { column } from '@adonisjs/lucid/orm'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@startsoft/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
 
 export default class Article extends AgentCodeModel {
   @column({ isPrimary: true })
@@ -145,7 +145,7 @@ export default class Article extends AgentCodeModel {
 ```
 
 ```ts title="app/policies/article_policy.ts"
-import { ResourcePolicy } from '@startsoft/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
 
 export default class ArticlePolicy extends ResourcePolicy {
   static resourceSlug = 'articles'

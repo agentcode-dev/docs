@@ -14,7 +14,7 @@ Define what is queryable on your model using the `HasAgentCode` mixin properties
 ```ts title="app/models/post.ts"
 import { BaseModel, column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAgentCode } from '@startsoft/agentcode-adonis/mixins/has_agentcode'
+import { HasAgentCode } from '@agentcode/agentcode-adonis/mixins/has_agentcode'
 
 export default class Post extends compose(BaseModel, HasAgentCode) {
   // Fields that can be filtered

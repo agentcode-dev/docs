@@ -22,9 +22,9 @@ AgentCode is a full-stack library that turns your models into a complete REST AP
 │  useModelDelete('posts')│         │  Automatic CRUD routes   │
 │  useAuth()              │         │  Validation, Policies    │
 └─────────────────────────┘         └──────────────────────────┘
-    @startsoft/agentcode              startsoft/agentcode (Laravel)
+    @agentcode/agentcode              agentcode/agentcode (Laravel)
                                   agentcode-rails (Ruby on Rails)
-                                  @startsoft/agentcode-adonis (AdonisJS)
+                                  @agentcode/agentcode-adonis (AdonisJS)
 ```
 
 ## Features
@@ -47,7 +47,7 @@ AgentCode is a full-stack library that turns your models into a complete REST AP
 ### Server (Laravel)
 
 ```bash title="terminal"
-composer require startsoft/agentcode dev-main
+composer require agentcode/agentcode dev-main
 php artisan agentcode:install
 ```
 
@@ -61,14 +61,14 @@ rails agentcode:install
 ### Server (AdonisJS)
 
 ```bash title="terminal"
-npm install @startsoft/agentcode-adonis
-node ace configure @startsoft/agentcode-adonis
+npm install @agentcode/agentcode-adonis
+node ace configure @agentcode/agentcode-adonis
 ```
 
 ### Client (React)
 
 ```bash title="terminal"
-npm install @startsoft/agentcode @tanstack/react-query axios
+npm install @agentcode/agentcode @tanstack/react-query axios
 ```
 
 ## Hello World Example
@@ -96,7 +96,7 @@ end
 **Node.js (AdonisJS):**
 
 ```typescript title="config/agentcode.ts"
-import { defineConfig } from '@startsoft/agentcode-adonis'
+import { defineConfig } from '@agentcode/agentcode-adonis'
 
 export default defineConfig({
   models: {
@@ -118,7 +118,7 @@ This automatically creates these endpoints:
 ### 2. Use it from React
 
 ```tsx title="src/components/Posts.tsx"
-import { useModelIndex, useModelStore } from '@startsoft/agentcode';
+import { useModelIndex, useModelStore } from '@agentcode/agentcode';
 
 function Posts() {
   // Fetch posts with pagination and sorting

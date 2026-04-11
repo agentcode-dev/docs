@@ -284,7 +284,7 @@ it('creates related records atomically', function () {
 ### Installation
 
 ```bash
-composer require startsoft/agentcode dev-main
+composer require agentcode/agentcode dev-main
 ```
 
 Then run the interactive installer:
@@ -2886,7 +2886,7 @@ class Post extends AgentCodeModel
 A: Two commands:
 
 ```bash
-composer require startsoft/agentcode dev-main
+composer require agentcode/agentcode dev-main
 php artisan agentcode:install
 ```
 
@@ -3500,7 +3500,7 @@ A: When a user tries to access an org they don't belong to, AgentCode returns 40
 
 ```bash
 # Install AgentCode
-composer require startsoft/agentcode dev-main
+composer require agentcode/agentcode dev-main
 php artisan agentcode:install
 
 # Generate a Post model

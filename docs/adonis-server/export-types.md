@@ -47,7 +47,7 @@ AGENTCODE_MOBILE_PATH=../mobile
 Or in `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@startsoft/agentcode-adonis'
+import { defineConfig } from '@agentcode/agentcode-adonis'
 
 export default defineConfig({
   clientPath: process.env.AGENTCODE_CLIENT_PATH,
@@ -97,7 +97,7 @@ Import the generated types and pass them as generics to AgentCode hooks:
 
 ```tsx title="src/components/PostsList.tsx"
 import type { Post } from '../types/agentcode';
-import { useModelIndex, useModelStore, useModelUpdate } from '@startsoft/agentcode';
+import { useModelIndex, useModelStore, useModelUpdate } from '@agentcode/agentcode';
 
 // Typed list — data.data is Post[]
 const { data } = useModelIndex<Post>('posts', { sort: '-created_at' });

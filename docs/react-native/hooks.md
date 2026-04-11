@@ -106,7 +106,7 @@ function ProfileScreen() {
 
 | Aspect | Web | React Native |
 |--------|-----|-------------|
-| Import path | `@startsoft/agentcode` | `../lib/agentcode-rn` |
+| Import path | `@agentcode/agentcode` | `../lib/agentcode-rn` |
 | Token storage | localStorage | SecureStore (encrypted) |
 | Navigation on auth | `window.location` | Expo Router |
 | Network errors | Standard | Handles offline gracefully |

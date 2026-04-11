@@ -15,8 +15,8 @@ Apply the mixin to any model you want to audit:
 import { DateTime } from 'luxon'
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAgentCode } from '@startsoft/agentcode-adonis/mixins/has_agentcode'
-import { HasAuditTrail } from '@startsoft/agentcode-adonis/mixins/has_audit_trail'
+import { HasAgentCode } from '@agentcode/agentcode-adonis/mixins/has_agentcode'
+import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
 
 export default class Post extends compose(BaseModel, HasAgentCode, HasAuditTrail) {
   @column({ isPrimary: true })
@@ -58,7 +58,7 @@ For update events, only the dirty (changed) fields are recorded, not the entire 
 Audit entries are stored in the `audit_logs` table using the `AuditLog` Lucid model:
 
 ```ts
-import AuditLog from '@startsoft/agentcode-adonis/models/audit_log'
+import AuditLog from '@agentcode/agentcode-adonis/models/audit_log'
 ```
 
 Each entry contains:
@@ -160,7 +160,7 @@ for (const log of logs) {
 You can also query the `AuditLog` model directly for more advanced queries:
 
 ```ts
-import AuditLog from '@startsoft/agentcode-adonis/models/audit_log'
+import AuditLog from '@agentcode/agentcode-adonis/models/audit_log'
 
 // All changes by a specific user
 const userChanges = await AuditLog.query()

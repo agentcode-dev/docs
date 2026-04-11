@@ -16,13 +16,13 @@ Install AgentCode for AdonisJS and go from zero to a full REST API in under 5 mi
 ## Installation
 
 ```bash title="terminal"
-npm install @startsoft/agentcode-adonis
+npm install @agentcode/agentcode-adonis
 ```
 
 Then run the AdonisJS configure command:
 
 ```bash title="terminal"
-node ace configure @startsoft/agentcode-adonis
+node ace configure @agentcode/agentcode-adonis
 ```
 
 The configure command will:
@@ -38,7 +38,7 @@ The configure command will:
 After installation, your config file is at `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@startsoft/agentcode-adonis'
+import { defineConfig } from '@agentcode/agentcode-adonis'
 
 export default defineConfig({
   // Model registration -- slug => async model import
@@ -102,7 +102,7 @@ import { DateTime } from 'luxon'
 import { column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import vine from '@vinejs/vine'
-import AgentCodeModel from '@startsoft/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
 import User from '#models/user'
 import Comment from '#models/comment'
 
@@ -158,10 +158,10 @@ export default class Post extends AgentCodeModel {
 
 For additional features, use `compose()` on top of `AgentCodeModel`:
 ```ts
-import AgentCodeModel from '@startsoft/agentcode-adonis/models/agentcode_model'
+import AgentCodeModel from '@agentcode/agentcode-adonis/models/agentcode_model'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAuditTrail } from '@startsoft/agentcode-adonis/mixins/has_audit_trail'
-import { BelongsToOrganization } from '@startsoft/agentcode-adonis/mixins/belongs_to_organization'
+import { HasAuditTrail } from '@agentcode/agentcode-adonis/mixins/has_audit_trail'
+import { BelongsToOrganization } from '@agentcode/agentcode-adonis/mixins/belongs_to_organization'
 
 export default class Post extends compose(AgentCodeModel, HasAuditTrail, BelongsToOrganization) {
   // ...

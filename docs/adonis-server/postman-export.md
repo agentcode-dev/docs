@@ -41,7 +41,7 @@ node ace agentcode:export-postman -p "My Project API"
 The Postman export reads default values from `config/agentcode.ts`:
 
 ```ts title="config/agentcode.ts"
-import { defineConfig } from '@startsoft/agentcode-adonis'
+import { defineConfig } from '@agentcode/agentcode-adonis'
 
 export default defineConfig({
   postman: {

@@ -58,9 +58,9 @@ const WITH = [
 type ServerFramework = 'laravel' | 'rails' | 'adonis';
 
 const INSTALL_COMMANDS: Record<ServerFramework, string> = {
-  laravel: 'composer require startsoft/agentcode',
+  laravel: 'composer require agentcode/agentcode',
   rails: 'bundle add agentcode-rails',
-  adonis: 'npm install @startsoft/agentcode-adonis',
+  adonis: 'npm install @agentcode/agentcode-adonis',
 };
 
 const FW_TABS: {id: ServerFramework; label: string; icon: React.FC}[] = [

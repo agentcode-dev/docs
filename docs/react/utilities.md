@@ -12,7 +12,7 @@ AgentCode exports utility functions, adapters, and hooks beyond the main CRUD op
 Configure the Axios client used by all hooks.
 
 ```tsx title="src/config.ts"
-import { configureApi } from '@startsoft/agentcode';
+import { configureApi } from '@agentcode/agentcode';
 
 configureApi({
   baseURL: 'https://api.yourapp.com/api',
@@ -44,7 +44,7 @@ configureApi({
 The pre-configured Axios instance used by all hooks. Use it for custom API calls that aren't covered by the built-in hooks.
 
 ```tsx title="src/api.ts"
-import { api } from '@startsoft/agentcode';
+import { api } from '@agentcode/agentcode';
 
 // Custom API call
 const response = await api.get('/custom-endpoint');
@@ -71,7 +71,7 @@ The `api` instance automatically:
 Platform-agnostic storage adapter. Uses `localStorage` on web and can be swapped for `AsyncStorage` on React Native.
 
 ```tsx title="src/storage.ts"
-import { storage } from '@startsoft/agentcode';
+import { storage } from '@agentcode/agentcode';
 
 // Store a value
 storage.setItem('theme', 'dark');
@@ -101,7 +101,7 @@ storage.removeItem('theme');
 Platform-agnostic event emitter for cross-component communication. Uses `window.dispatchEvent` on web.
 
 ```tsx title="src/events.ts"
-import { events } from '@startsoft/agentcode';
+import { events } from '@agentcode/agentcode';
 
 // Emit an event
 events.emit('organization_slug', 'acme-corp');
@@ -129,7 +129,7 @@ On web, organization changes are broadcast via `StorageEvent`, enabling cross-ta
 Parse pagination metadata from Axios response headers. Used internally by all list hooks, but available for custom API calls.
 
 ```tsx title="src/utils/pagination.ts"
-import { api, extractPaginationFromHeaders } from '@startsoft/agentcode';
+import { api, extractPaginationFromHeaders } from '@agentcode/agentcode';
 
 const response = await api.get('/posts?page=2&per_page=15');
 const pagination = extractPaginationFromHeaders(response);
@@ -167,7 +167,7 @@ interface PaginationMeta {
 Utility function for merging CSS classes. Combines [clsx](https://github.com/lukeed/clsx) and [tailwind-merge](https://github.com/dcastil/tailwind-merge) for conflict-free class merging.
 
 ```tsx title="src/utils/cn.ts"
-import { cn } from '@startsoft/agentcode';
+import { cn } from '@agentcode/agentcode';
 
 // Basic usage
 cn('px-4 py-2', 'bg-blue-500'); // 'px-4 py-2 bg-blue-500'
@@ -185,7 +185,7 @@ cn('text-red-500', 'text-blue-500'); // 'text-blue-500'
 Toast notification state management hook.
 
 ```tsx title="src/components/MyComponent.tsx"
-import { useToast } from '@startsoft/agentcode';
+import { useToast } from '@agentcode/agentcode';
 
 function MyComponent() {
   const { toast, dismiss, toasts } = useToast();
@@ -233,7 +233,7 @@ function MyComponent() {
 Fetch the audit trail (change history) for a specific record.
 
 ```tsx title="src/components/PostHistory.tsx"
-import { useModelAudit } from '@startsoft/agentcode';
+import { useModelAudit } from '@agentcode/agentcode';
 
 function PostHistory({ postId }) {
   const { data: response, isLoading } = useModelAudit('posts', postId, {

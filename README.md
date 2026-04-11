@@ -21,10 +21,10 @@
 
 | Package | Description |
 |--------|-------------|
-| [**server-laravel**](https://github.com/agentcode-dev/server-laravel) | Laravel package — `startsoft/agentcode` |
+| [**server-laravel**](https://github.com/agentcode-dev/server-laravel) | Laravel package — `agentcode/agentcode` |
 | [**server-rails**](https://github.com/agentcode-dev/server-rails) | Rails gem — `agentcode-rails` |
-| [**server-adonisjs**](https://github.com/agentcode-dev/server-adonisjs) | AdonisJS package — `@startsoft/agentcode-adonis` |
-| [**client-react**](https://github.com/agentcode-dev/client-react) | React / React Native client — `@startsoft/agentcode` |
+| [**server-adonisjs**](https://github.com/agentcode-dev/server-adonisjs) | AdonisJS package — `@agentcode/agentcode-adonis` |
+| [**client-react**](https://github.com/agentcode-dev/client-react) | React / React Native client — `@agentcode/agentcode` |
 | [**docs**](https://github.com/agentcode-dev/docs) | This documentation site |
 
 ---

@@ -15,7 +15,7 @@ Set the `$softDeletes` static property on your model:
 import { DateTime } from 'luxon'
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { compose } from '@adonisjs/core/helpers'
-import { HasAgentCode } from '@startsoft/agentcode-adonis/mixins/has_agentcode'
+import { HasAgentCode } from '@agentcode/agentcode-adonis/mixins/has_agentcode'
 
 export default class Post extends compose(BaseModel, HasAgentCode) {
   static $softDeletes = true
@@ -113,7 +113,7 @@ If the model has a `forceDelete()` instance method, AgentCode calls it. Otherwis
 Each soft-delete action has its own policy method:
 
 ```ts title="app/policies/post_policy.ts"
-import { ResourcePolicy } from '@startsoft/agentcode-adonis/policies/resource_policy'
+import { ResourcePolicy } from '@agentcode/agentcode-adonis/policies/resource_policy'
 
 export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'

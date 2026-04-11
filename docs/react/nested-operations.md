@@ -13,7 +13,7 @@ Execute multi-model atomic transactions from the client. Create parent and child
 ## useNestedOperations()
 
 ```tsx title="src/hooks/useNestedOperations.ts"
-import { useNestedOperations } from '@startsoft/agentcode';
+import { useNestedOperations } from '@agentcode/agentcode';
 
 const nestedOps = useNestedOperations();
 
@@ -130,7 +130,7 @@ Create a blog with multiple posts in one submit:
 
 ```tsx title="src/components/CreateBlogForm.tsx"
 import { useState } from 'react';
-import { useNestedOperations } from '@startsoft/agentcode';
+import { useNestedOperations } from '@agentcode/agentcode';
 
 function CreateBlogForm() {
   const nestedOps = useNestedOperations();
@@ -227,7 +227,7 @@ function CreateBlogForm() {
 ```tsx title="src/components/CreateBlogForm.tsx"
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
-import { useNestedOperations } from '@startsoft/agentcode';
+import { useNestedOperations } from '@agentcode/agentcode';
 
 function CreateBlogForm() {
   const nestedOps = useNestedOperations();
@@ -370,7 +370,7 @@ function BulkArchive({ selectedIds }) {
 ```tsx title="src/components/BulkArchive.tsx"
 import React from 'react';
 import { TouchableOpacity, Text, Alert } from 'react-native';
-import { useNestedOperations } from '@startsoft/agentcode';
+import { useNestedOperations } from '@agentcode/agentcode';
 
 function BulkArchive({ selectedIds }) {
   const nestedOps = useNestedOperations();

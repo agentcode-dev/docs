@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 Complete CRUD operations with TanStack Query -- zero boilerplate. Every hook automatically scopes requests to the current organization, manages caching, and invalidates related queries on mutation success.
 
-All five hooks are imported from `@startsoft/agentcode`:
+All five hooks are imported from `@agentcode/agentcode`:
 
 ```tsx title="src/hooks/crud.ts"
 import {
@@ -19,7 +19,7 @@ import {
   useModelStore,
   useModelUpdate,
   useModelDelete,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 ```
 
 ---
@@ -114,7 +114,7 @@ A full component with search, filtering, pagination controls, loading state, and
 
 ```tsx title="src/components/PostsList.tsx"
 import { useState } from 'react';
-import { useModelIndex } from '@startsoft/agentcode';
+import { useModelIndex } from '@agentcode/agentcode';
 
 function PostsList() {
   const [page, setPage] = useState(1);
@@ -226,7 +226,7 @@ function PostsList() {
 ```tsx title="src/components/PostsList.tsx"
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
-import { useModelIndex } from '@startsoft/agentcode';
+import { useModelIndex } from '@agentcode/agentcode';
 
 const STATUS_OPTIONS = ['all', 'published', 'draft', 'archived'];
 
@@ -392,7 +392,7 @@ A component that displays a post with its author and comments:
 <TabItem value="web" label="React (Web)" default>
 
 ```tsx title="src/components/PostDetail.tsx"
-import { useModelShow } from '@startsoft/agentcode';
+import { useModelShow } from '@agentcode/agentcode';
 
 function PostDetail({ postId }) {
   const { data: post, isLoading, error } = useModelShow('posts', postId, {
@@ -448,7 +448,7 @@ function PostDetail({ postId }) {
 
 ```tsx title="src/components/PostDetail.tsx"
 import { View, Text, ScrollView, ActivityIndicator } from 'react-native';
-import { useModelShow } from '@startsoft/agentcode';
+import { useModelShow } from '@agentcode/agentcode';
 
 function PostDetail({ postId }) {
   const { data: post, isLoading, error } = useModelShow('posts', postId, {
@@ -584,7 +584,7 @@ A full create form with inputs, loading state, error display, and list refresh:
 
 ```tsx title="src/components/CreatePostForm.tsx"
 import { useState } from 'react';
-import { useModelStore, useModelIndex } from '@startsoft/agentcode';
+import { useModelStore, useModelIndex } from '@agentcode/agentcode';
 
 function CreatePostForm() {
   const createPost = useModelStore('posts');
@@ -664,7 +664,7 @@ function CreatePostForm() {
 ```tsx title="src/components/CreatePostForm.tsx"
 import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useModelStore, useModelIndex } from '@startsoft/agentcode';
+import { useModelStore, useModelIndex } from '@agentcode/agentcode';
 
 function CreatePostForm() {
   const createPost = useModelStore('posts');
@@ -798,7 +798,7 @@ A pre-populated edit form that loads existing data with `useModelShow` and saves
 
 ```tsx title="src/components/EditPostForm.tsx"
 import { useState, useEffect } from 'react';
-import { useModelShow, useModelUpdate } from '@startsoft/agentcode';
+import { useModelShow, useModelUpdate } from '@agentcode/agentcode';
 
 function EditPostForm({ postId, onSaved }) {
   const { data: post, isLoading: isLoadingPost } = useModelShow('posts', postId);
@@ -896,7 +896,7 @@ function EditPostForm({ postId, onSaved }) {
 ```tsx title="src/components/EditPostForm.tsx"
 import { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useModelShow, useModelUpdate } from '@startsoft/agentcode';
+import { useModelShow, useModelUpdate } from '@agentcode/agentcode';
 
 const STATUS_OPTIONS = [
   { label: 'Draft', value: 'draft' },
@@ -1242,7 +1242,7 @@ import {
   useModelStore,
   useModelUpdate,
   useModelDelete,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 function PostsManager() {
   const [page, setPage] = useState(1);
@@ -1463,7 +1463,7 @@ import {
   useModelStore,
   useModelUpdate,
   useModelDelete,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 function PostsManager() {
   const [page, setPage] = useState(1);

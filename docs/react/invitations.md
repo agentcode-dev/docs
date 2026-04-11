@@ -31,7 +31,7 @@ interface Invitation {
 Fetch invitations for the current organization. Optionally filter by status.
 
 ```tsx title="src/hooks/useInvitations.ts"
-import { useInvitations } from '@startsoft/agentcode';
+import { useInvitations } from '@agentcode/agentcode';
 
 // All invitations
 const { data: invitations } = useInvitations();
@@ -52,7 +52,7 @@ const { data: expired } = useInvitations('expired');
 Send a new invitation to an email address with a specific role.
 
 ```tsx title="src/hooks/useInviteUser.ts"
-import { useInviteUser } from '@startsoft/agentcode';
+import { useInviteUser } from '@agentcode/agentcode';
 
 const invite = useInviteUser();
 
@@ -83,7 +83,7 @@ The server prevents sending duplicate invitations. If a pending invitation alrea
 Resend an invitation email. This also refreshes the expiration date.
 
 ```tsx title="src/hooks/useResendInvitation.ts"
-import { useResendInvitation } from '@startsoft/agentcode';
+import { useResendInvitation } from '@agentcode/agentcode';
 
 const resend = useResendInvitation();
 
@@ -101,7 +101,7 @@ resend.mutate(invitationId, {
 Cancel a pending invitation. Only pending invitations can be cancelled.
 
 ```tsx title="src/hooks/useCancelInvitation.ts"
-import { useCancelInvitation } from '@startsoft/agentcode';
+import { useCancelInvitation } from '@agentcode/agentcode';
 
 const cancel = useCancelInvitation();
 
@@ -119,7 +119,7 @@ cancel.mutate(invitationId, {
 Accept an invitation using the token from the invitation link. This is a **public route** — no authentication or organization context is required.
 
 ```tsx title="src/hooks/useAcceptInvitation.ts"
-import { useAcceptInvitation } from '@startsoft/agentcode';
+import { useAcceptInvitation } from '@agentcode/agentcode';
 
 const accept = useAcceptInvitation();
 
@@ -151,7 +151,7 @@ import {
   useInviteUser,
   useResendInvitation,
   useCancelInvitation,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 function InvitationManager({ roles }) {
   const [email, setEmail] = useState('');
@@ -319,7 +319,7 @@ import {
   useInviteUser,
   useResendInvitation,
   useCancelInvitation,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 function InvitationManager({ roles }) {
   const [email, setEmail] = useState('');
@@ -494,7 +494,7 @@ For handling invitation acceptance (linked from email):
 
 ```tsx title="src/pages/AcceptInvitationPage.tsx"
 import { useEffect, useState } from 'react';
-import { useAcceptInvitation } from '@startsoft/agentcode';
+import { useAcceptInvitation } from '@agentcode/agentcode';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 
 function AcceptInvitationPage() {
@@ -544,7 +544,7 @@ function AcceptInvitationPage() {
 ```tsx title="src/pages/AcceptInvitationScreen.tsx"
 import React, { useEffect, useState } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import { useAcceptInvitation } from '@startsoft/agentcode';
+import { useAcceptInvitation } from '@agentcode/agentcode';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 function AcceptInvitationScreen() {

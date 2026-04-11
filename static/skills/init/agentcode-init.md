@@ -189,7 +189,7 @@ Tell the user: "Now for the exciting part — installing AgentCode. This gives y
 ### Laravel
 
 ```bash
-composer require startsoft/agentcode
+composer require agentcode/agentcode
 php artisan agentcode:install --multi-tenant={yes|no} --invitations={yes|no} --audit-trail={yes|no}
 php artisan migrate
 ```
@@ -205,8 +205,8 @@ rails db:migrate
 ### AdonisJS
 
 ```bash
-npm install @startsoft/agentcode-adonis
-node ace configure @startsoft/agentcode-adonis
+npm install @agentcode/agentcode-adonis
+node ace configure @agentcode/agentcode-adonis
 node ace migration:run
 ```
 
@@ -214,7 +214,7 @@ If the user requested a React frontend:
 
 ```bash
 # In the frontend directory or a separate React project
-npm install @startsoft/agentcode @tanstack/react-query axios
+npm install @agentcode/agentcode @tanstack/react-query axios
 ```
 
 Tell the user what was installed and confirm the database was migrated.
@@ -440,10 +440,10 @@ Request
 
 | Platform | Package | Install Command |
 |----------|---------|-----------------|
-| Laravel | `startsoft/agentcode` | `composer require startsoft/agentcode` |
+| Laravel | `agentcode/agentcode` | `composer require agentcode/agentcode` |
 | Rails | `agentcode-rails` | `bundle add agentcode-rails` |
-| AdonisJS | `@startsoft/agentcode-adonis` | `npm install @startsoft/agentcode-adonis` |
-| React | `@startsoft/agentcode` | `npm install @startsoft/agentcode` |
+| AdonisJS | `@agentcode/agentcode-adonis` | `npm install @agentcode/agentcode-adonis` |
+| React | `@agentcode/agentcode` | `npm install @agentcode/agentcode` |
 
 ### Feature Summary (28 features)
 
@@ -684,7 +684,7 @@ end
 
 ```typescript
 // config/agentcode.ts
-import { defineConfig } from '@startsoft/agentcode-adonis'
+import { defineConfig } from '@agentcode/agentcode-adonis'
 
 export default defineConfig({
   models: {
@@ -705,7 +705,7 @@ import {
   useModelStore,
   useModelUpdate,
   useModelDelete,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 // Setup — call once at app initialization
 configureApi({ baseURL: import.meta.env.VITE_API_URL });
@@ -737,10 +737,10 @@ import {
   useModelTrashed,
   useModelRestore,
   useModelForceDelete,
-} from '@startsoft/agentcode';
+} from '@agentcode/agentcode';
 
 // Nested operations (atomic multi-model transactions)
-import { useNestedOperations } from '@startsoft/agentcode';
+import { useNestedOperations } from '@agentcode/agentcode';
 ```
 
 ### Testing Conventions

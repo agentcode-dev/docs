@@ -102,7 +102,7 @@ Import the generated types and pass them as generics to AgentCode hooks:
 
 ```tsx title="src/components/PostsList.tsx"
 import type { Post } from '../types/agentcode';
-import { useModelIndex, useModelStore, useModelUpdate } from '@startsoft/agentcode';
+import { useModelIndex, useModelStore, useModelUpdate } from '@agentcode/agentcode';
 
 // Typed list — data.data is Post[]
 const { data } = useModelIndex<Post>('posts', { sort: '-created_at' });

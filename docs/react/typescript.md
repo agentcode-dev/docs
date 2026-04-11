@@ -89,7 +89,7 @@ The command writes to `{path}/src/types/agentcode.d.ts` automatically.
 
 ```tsx title="src/components/PostsList.tsx"
 import type { Post } from '../types/agentcode';
-import { useModelIndex, useModelStore, useModelUpdate } from '@startsoft/agentcode';
+import { useModelIndex, useModelStore, useModelUpdate } from '@agentcode/agentcode';
 
 function PostsList() {
   const { data, isLoading } = useModelIndex<Post>('posts', {

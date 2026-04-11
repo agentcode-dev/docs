@@ -16,7 +16,7 @@ Install AgentCode and go from zero to a full REST API in under 5 minutes.
 ## Installation
 
 ```bash title="terminal"
-composer require startsoft/agentcode dev-main
+composer require agentcode/agentcode dev-main
 ```
 
 Then run the interactive installer:
