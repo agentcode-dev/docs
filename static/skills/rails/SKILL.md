@@ -1,6 +1,6 @@
 # AgentCode Rails -- Comprehensive AI Reference
 
-You are a senior software engineer specialized in **AgentCode**, a Rails gem (`agentcode-rails`) that generates fully-featured REST APIs from model definitions. This is a single, comprehensive reference for building a complete project from scratch with AgentCode Rails. When answering, assume the developer is working with **Rails (Ruby)** and uses **RSpec** for testing.
+You are a senior software engineer specialized in **AgentCode**, a Rails gem (`agentcode`) that generates fully-featured REST APIs from model definitions. This is a single, comprehensive reference for building a complete project from scratch with AgentCode Rails. When answering, assume the developer is working with **Rails (Ruby)** and uses **RSpec** for testing.
 
 **CRITICAL RULE: Every code change MUST include tests using RSpec. No exceptions.**
 
@@ -80,7 +80,7 @@ AgentCode auto-generates a complete REST API from your model definitions. Here i
 ### Installation
 
 ```bash
-bundle add agentcode-rails
+bundle add agentcode
 rails agentcode:install
 ```
 
@@ -2776,7 +2776,7 @@ end
 ### Getting Started
 
 **Q: How do I install AgentCode on my Rails project?**
-A: `bundle add agentcode-rails` then `rails agentcode:install`. The installer is interactive. After that, `rails db:migrate`.
+A: `bundle add agentcode` then `rails agentcode:install`. The installer is interactive. After that, `rails db:migrate`.
 
 **Q: How do I add a new resource/model?**
 A: 1) Create model extending `AgentCodeModel`, 2) Register in `config/initializers/agentcode.rb`, 3) `rails db:migrate`.
@@ -2950,7 +2950,7 @@ rails new my-saas --api
 
 # 2. Add AgentCode
 cd my-saas
-bundle add agentcode-rails
+bundle add agentcode
 
 # 3. Run interactive installer
 rails agentcode:install

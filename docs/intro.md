@@ -23,7 +23,7 @@ AgentCode is a full-stack library that turns your models into a complete REST AP
 │  useAuth()              │         │  Validation, Policies    │
 └─────────────────────────┘         └──────────────────────────┘
     @agentcode-dev/agentcode-react              agentcode/agentcode (Laravel)
-                                  agentcode-rails (Ruby on Rails)
+                                  agentcode (Ruby on Rails)
                                   @agentcode-dev/agentcode-adonisjs (AdonisJS)
 ```
 
@@ -54,7 +54,7 @@ php artisan agentcode:install
 ### Server (Ruby on Rails)
 
 ```bash title="terminal"
-bundle add agentcode-rails
+bundle add agentcode
 rails agentcode:install
 ```
 

@@ -197,7 +197,7 @@ php artisan migrate
 ### Rails
 
 ```bash
-bundle add agentcode-rails
+bundle add agentcode
 rails agentcode:install
 rails db:migrate
 ```
@@ -441,7 +441,7 @@ Request
 | Platform | Package | Install Command |
 |----------|---------|-----------------|
 | Laravel | `agentcode/agentcode` | `composer require agentcode/agentcode` |
-| Rails | `agentcode-rails` | `bundle add agentcode-rails` |
+| Rails | `agentcode` | `bundle add agentcode` |
 | AdonisJS | `@agentcode-dev/agentcode-adonisjs` | `npm install @agentcode-dev/agentcode-adonisjs` |
 | React | `@agentcode-dev/agentcode-react` | `npm install @agentcode-dev/agentcode-react` |
 

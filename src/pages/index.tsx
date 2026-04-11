@@ -35,7 +35,7 @@ const SERVER_TABS: TabDef<ServerFramework>[] = [
 
 const INSTALL_COMMANDS: Record<ServerFramework, string> = {
   laravel: 'composer require agentcode/agentcode',
-  rails: 'bundle add agentcode-rails',
+  rails: 'bundle add agentcode',
   adonis: 'npm install @agentcode-dev/agentcode-adonisjs',
 };
 

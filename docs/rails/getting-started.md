@@ -16,7 +16,7 @@ Install AgentCode and go from zero to a full REST API in under 5 minutes.
 ## Installation
 
 ```bash title="terminal"
-bundle add agentcode-rails
+bundle add agentcode
 ```
 
 Then run the interactive installer:
