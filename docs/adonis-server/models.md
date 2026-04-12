@@ -16,9 +16,9 @@ import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_m
 import { column } from '@adonisjs/lucid/orm'
 
 export default class Post extends AgentCodeModel {
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title']
-  static $allowedSearch = ['title', 'content']
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title']
+  static allowedSearch = ['title', 'content']
 
   @column({ isPrimary: true })
   declare id: number
@@ -32,7 +32,7 @@ export default class Post extends AgentCodeModel {
 
 | Mixin | Purpose |
 |---|---|
-| `HasAgentCode` | Query builder DSL (`$allowedFilters`, `$allowedSorts`, etc.) |
+| `HasAgentCode` | Query builder DSL (`allowedFilters`, `allowedSorts`, etc.) |
 | `HasValidation` | VineJS type/format validation with policy-driven field permissions |
 | `HidableColumns` | Dynamic column hiding from API responses |
 | `HasAutoScope` | Auto-discovery of `app/models/scopes/{Model}Scope` classes |
@@ -147,29 +147,29 @@ export default class Post extends compose(
   declare deletedAt: DateTime | null
 
   // -- Query Builder --
-  static $allowedFilters = ['status', 'user_id', 'category_id']
-  static $allowedSorts = ['created_at', 'title', 'updated_at']
-  static $defaultSort = '-created_at'
-  static $allowedFields = ['id', 'title', 'content', 'status']
-  static $allowedIncludes = ['user', 'comments', 'tags']
-  static $allowedSearch = ['title', 'content']
+  static allowedFilters = ['status', 'user_id', 'category_id']
+  static allowedSorts = ['created_at', 'title', 'updated_at']
+  static defaultSort = '-created_at'
+  static allowedFields = ['id', 'title', 'content', 'status']
+  static allowedIncludes = ['user', 'comments', 'tags']
+  static allowedSearch = ['title', 'content']
 
   // -- Pagination --
-  static $paginationEnabled = true
-  static $perPage = 25
+  static paginationEnabled = true
+  static perPage = 25
 
   // -- Soft Deletes --
-  static $softDeletes = true
+  static softDeletes = true
 
   // -- Middleware --
-  static $middleware = ['throttle:60,1']
-  static $middlewareActions = {
+  static routeMiddleware = ['throttle:60,1']
+  static middlewareActions = {
     store: ['verified'],
     destroy: ['admin'],
   }
 
   // -- Route Exclusion --
-  static $exceptActions = ['destroy'] // skip DELETE endpoint
+  static exceptActions = ['destroy'] // skip DELETE endpoint
 
   // -- Relationships --
   @belongsTo(() => User)
@@ -184,21 +184,21 @@ export default class Post extends compose(
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `$allowedFilters` | `string[]` | `[]` | Fields available for query-string filtering via `?filter[field]=value`. Only the fields listed here can be filtered on. |
-| `$allowedSorts` | `string[]` | `[]` | Fields available for sorting via `?sort=field`. Prefix with `-` for descending order (e.g., `?sort=-created_at`). |
-| `$defaultSort` | `string` | `'-created_at'` | The sort applied when no `?sort` parameter is provided. Use the `-` prefix for descending. |
-| `$allowedFields` | `string[]` | `[]` | Fields that can be selected via sparse fieldsets (`?fields[model]=field1,field2`). Limits which columns are returned. |
-| `$allowedIncludes` | `string[]` | `[]` | Relationships that can be eager-loaded via `?include=relation`. Must correspond to defined Lucid relationships on the model. |
-| `$allowedSearch` | `string[]` | `[]` | Fields searched when `?search=term` is used. AgentCode performs a case-insensitive `ILIKE` search across all listed fields. Supports dot notation for relations (e.g., `'user.name'`). |
-| `$paginationEnabled` | `boolean` | `true` | Enables or disables pagination for the index endpoint. |
-| `$perPage` | `number` | `15` | Number of records per page when pagination is enabled. |
-| `$softDeletes` | `boolean` | `false` | Enables soft delete endpoints (trashed, restore, force-delete). Requires a `deletedAt` column on the model. |
-| `$middleware` | `string[]` | `[]` | Middleware names applied to **all** routes for this model. |
-| `$middlewareActions` | `Record<string, string[]>` | `{}` | Middleware applied to **specific** actions only. Keys are action names (`index`, `show`, `store`, `update`, `destroy`). |
-| `$exceptActions` | `string[]` | `[]` | List of CRUD actions to exclude from route generation. Valid values: `'index'`, `'show'`, `'store'`, `'update'`, `'destroy'`, `'trashed'`, `'restore'`, `'forceDelete'`. |
+| `allowedFilters` | `string[]` | `[]` | Fields available for query-string filtering via `?filter[field]=value`. Only the fields listed here can be filtered on. |
+| `allowedSorts` | `string[]` | `[]` | Fields available for sorting via `?sort=field`. Prefix with `-` for descending order (e.g., `?sort=-created_at`). |
+| `defaultSort` | `string` | `'-created_at'` | The sort applied when no `?sort` parameter is provided. Use the `-` prefix for descending. |
+| `allowedFields` | `string[]` | `[]` | Fields that can be selected via sparse fieldsets (`?fields[model]=field1,field2`). Limits which columns are returned. |
+| `allowedIncludes` | `string[]` | `[]` | Relationships that can be eager-loaded via `?include=relation`. Must correspond to defined Lucid relationships on the model. |
+| `allowedSearch` | `string[]` | `[]` | Fields searched when `?search=term` is used. AgentCode performs a case-insensitive `ILIKE` search across all listed fields. Supports dot notation for relations (e.g., `'user.name'`). |
+| `paginationEnabled` | `boolean` | `true` | Enables or disables pagination for the index endpoint. |
+| `perPage` | `number` | `15` | Number of records per page when pagination is enabled. |
+| `softDeletes` | `boolean` | `false` | Enables soft delete endpoints (trashed, restore, force-delete). Requires a `deletedAt` column on the model. |
+| `routeMiddleware` | `string[]` | `[]` | Middleware names applied to **all** routes for this model. |
+| `middlewareActions` | `Record<string, string[]>` | `{}` | Middleware applied to **specific** actions only. Keys are action names (`index`, `show`, `store`, `update`, `destroy`). |
+| `exceptActions` | `string[]` | `[]` | List of CRUD actions to exclude from route generation. Valid values: `'index'`, `'show'`, `'store'`, `'update'`, `'destroy'`, `'trashed'`, `'restore'`, `'forceDelete'`. |
 
 :::tip
-You only need to declare properties that differ from their defaults. For example, if you do not need filtering, simply omit `$allowedFilters` entirely.
+You only need to declare properties that differ from their defaults. For example, if you do not need filtering, simply omit `allowedFilters` entirely.
 :::
 
 ## Available Mixins
@@ -215,17 +215,17 @@ The core mixin that adds all the static DSL properties for the AgentCode REST AP
 import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user', 'comments']
-  static $allowedSearch = ['title', 'content']
-  static $allowedFields = ['id', 'title', 'content', 'status']
-  static $paginationEnabled = true
-  static $perPage = 20
-  static $middleware = []
-  static $middlewareActions = {}
-  static $exceptActions = []
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user', 'comments']
+  static allowedSearch = ['title', 'content']
+  static allowedFields = ['id', 'title', 'content', 'status']
+  static paginationEnabled = true
+  static perPage = 20
+  static routeMiddleware = []
+  static middlewareActions = {}
+  static exceptActions = []
 }
 ```
 
@@ -242,7 +242,7 @@ import vine from '@vinejs/vine'
 import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
@@ -295,7 +295,7 @@ import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_m
 import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class User extends compose(AgentCodeModel, HasAuditTrail) {
-  static $auditExclude = ['password', 'remember_token', 'api_token']
+  static auditExclude = ['password', 'remember_token', 'api_token']
 }
 ```
 
@@ -386,14 +386,14 @@ Controls which columns are hidden from API responses. This mixin provides multip
 import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class User extends AgentCodeModel {
-  static $additionalHiddenColumns = ['api_token', 'stripe_id']
+  static additionalHiddenColumns = ['api_token', 'stripe_id']
 }
 ```
 
 **Layers of hidden columns (applied in order):**
 
 1. **Base hidden columns** (always hidden): `password`, `rememberToken`, `createdAt`, `updatedAt`, `deletedAt`
-2. **Model-level hidden columns** via `$additionalHiddenColumns`: additional fields to always hide for this model
+2. **Model-level hidden columns** via `additionalHiddenColumns`: additional fields to always hide for this model
 3. **Policy-level hidden columns** via the `hiddenAttributesForShow()` method on the model's policy: per-user dynamic hiding
 4. **Policy-level whitelist** via the `permittedAttributesForShow()` method: only listed attributes are returned
 

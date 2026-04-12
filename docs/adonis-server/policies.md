@@ -187,17 +187,17 @@ You can call `super.methodName()` to compose your custom logic with the default 
 
 ### Registering a Policy
 
-Register your policy on the model via the static `$policy` property:
+Register your policy on the model via the static `policy` property:
 
 ```ts title="app/models/post.ts"
 export default class Post extends compose(BaseModel, HasAgentCode) {
-  static $policy = () => import('#policies/post_policy')
+  static policy = () => import('#policies/post_policy')
 
   // ... model definition
 }
 ```
 
-The `$policy` property can be:
+The `policy` property can be:
 - An async import function (recommended): `() => import('#policies/post_policy')`
 - A policy class reference: `PostPolicy`
 - A policy instance: `new PostPolicy()`
@@ -208,7 +208,7 @@ Policies control which attributes are visible and writable on a per-user basis t
 
 ### `hiddenAttributesForShow(user)`
 
-Returns an array of attribute names that should be **hidden** from API responses for this user. These are merged with the base hidden columns (`password`, `rememberToken`, etc.) and any `$additionalHiddenColumns` on the model.
+Returns an array of attribute names that should be **hidden** from API responses for this user. These are merged with the base hidden columns (`password`, `rememberToken`, etc.) and any `additionalHiddenColumns` on the model.
 
 ```ts title="app/policies/user_policy.ts"
 import { ResourcePolicy } from '@agentcode-dev/agentcode-adonisjs/policies/resource_policy'
@@ -281,7 +281,7 @@ When `permittedAttributesForShow` returns a non-wildcard list and `hiddenAttribu
 
 ## No Policy Behavior
 
-If a model does not define a `$policy` property, **all actions are allowed**. This is useful during development or for public resources. Once you are ready to add authorization, create a policy and register it on the model.
+If a model does not define a `policy` property, **all actions are allowed**. This is useful during development or for public resources. Once you are ready to add authorization, create a policy and register it on the model.
 
 ## Slug Resolution
 

@@ -9,7 +9,7 @@ AgentCode supports soft deletes out of the box. When enabled on a model, the sta
 
 ## Enabling Soft Deletes
 
-Set the `$softDeletes` static property on your model:
+Set the `softDeletes` static property on your model:
 
 ```ts title="app/models/post.ts"
 import { DateTime } from 'luxon'
@@ -18,7 +18,7 @@ import { compose } from '@adonisjs/core/helpers'
 import { HasAgentCode } from '@agentcode-dev/agentcode-adonisjs/mixins/has_agentcode'
 
 export default class Post extends compose(BaseModel, HasAgentCode) {
-  static $softDeletes = true
+  static softDeletes = true
 
   @column({ isPrimary: true })
   declare id: number
@@ -59,7 +59,7 @@ export default class extends BaseSchema {
 
 ## Soft Delete Endpoints
 
-When `$softDeletes = true`, AgentCode registers three additional routes beyond the standard CRUD set:
+When `softDeletes = true`, AgentCode registers three additional routes beyond the standard CRUD set:
 
 | Method | Endpoint | Description | Policy Method |
 |--------|----------|-------------|---------------|
@@ -139,14 +139,14 @@ These methods are already implemented on `ResourcePolicy`, so you only need to o
 
 ## Excluding Soft Delete Routes
 
-If you want soft deletes but do not want certain endpoints (e.g., you want to prevent force deletion via the API), use `$exceptActions`:
+If you want soft deletes but do not want certain endpoints (e.g., you want to prevent force deletion via the API), use `exceptActions`:
 
 ```ts title="app/models/post.ts"
 export default class Post extends compose(BaseModel, HasAgentCode) {
-  static $softDeletes = true
+  static softDeletes = true
 
   // Allow trashed listing and restore, but no force-delete via API
-  static $exceptActions = ['forceDelete']
+  static exceptActions = ['forceDelete']
 }
 ```
 
@@ -162,7 +162,7 @@ The `ResourcesController` calls `logRestore()` after restoring and `logForceDele
 
 ## Guard Behavior
 
-If a request hits a trashed, restore, or force-delete endpoint on a model that does **not** have `$softDeletes = true`, AgentCode returns a `404` response:
+If a request hits a trashed, restore, or force-delete endpoint on a model that does **not** have `softDeletes = true`, AgentCode returns a `404` response:
 
 ```json title="Response"
 { "message": "This resource does not support soft deletes" }

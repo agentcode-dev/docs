@@ -86,7 +86,7 @@ A top-level `Authentication` folder containing:
 
 ### Per-Model Folders
 
-Each registered model gets its own folder with sub-folders for each action. The command introspects the model's static properties (`$allowedFilters`, `$allowedSorts`, `$allowedIncludes`, `$allowedFields`, `$allowedSearch`, `$validationSchema`, `$exceptActions`, `$softDeletes`) to generate accurate example requests.
+Each registered model gets its own folder with sub-folders for each action. The command introspects the model's static properties (`allowedFilters`, `allowedSorts`, `allowedIncludes`, `allowedFields`, `allowedSearch`, `validationSchema`, `exceptActions`, `softDeletes`) to generate accurate example requests.
 
 **Index sub-folder:**
 - List all
@@ -114,14 +114,14 @@ Each registered model gets its own folder with sub-folders for each action. The 
 **Destroy sub-folder:**
 - Delete by ID
 
-**Soft-delete sub-folders** (when `$softDeletes = true`):
+**Soft-delete sub-folders** (when `softDeletes = true`):
 - **Trashed** -- List trashed, List trashed with sort
 - **Restore** -- Restore by ID
 - **Force Delete** -- Force delete by ID
 
 ### Example Request Bodies
 
-The command generates example request bodies from the model's `$validationSchema` property. Field values are inferred from the schema types:
+The command generates example request bodies from the model's `validationSchema` property. Field values are inferred from the schema types:
 
 | Schema Type | Example Value |
 |------|--------------|

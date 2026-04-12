@@ -129,7 +129,7 @@ export default class Post extends AgentCodeModel {
   declare updatedAt: DateTime
 
   // -- Validation (VineJS type schemas) --
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
@@ -138,11 +138,11 @@ export default class Post extends AgentCodeModel {
   // Field permissions are controlled by the policy.
 
   // -- Query Configuration --
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title', 'updated_at']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user', 'comments']
-  static $allowedSearch = ['title', 'content']
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title', 'updated_at']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user', 'comments']
+  static allowedSearch = ['title', 'content']
 
   // -- Relationships --
   @belongsTo(() => User)

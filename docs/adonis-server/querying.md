@@ -18,22 +18,22 @@ import { HasAgentCode } from '@agentcode-dev/agentcode-adonisjs/mixins/has_agent
 
 export default class Post extends compose(BaseModel, HasAgentCode) {
   // Fields that can be filtered
-  static $allowedFilters = ['status', 'user_id', 'category_id']
+  static allowedFilters = ['status', 'user_id', 'category_id']
 
   // Fields that can be sorted
-  static $allowedSorts = ['created_at', 'title', 'updated_at', 'published_at']
+  static allowedSorts = ['created_at', 'title', 'updated_at', 'published_at']
 
   // Default sort when none specified (prefix with - for descending)
-  static $defaultSort = '-created_at'
+  static defaultSort = '-created_at'
 
   // Fields that can be selected
-  static $allowedFields = ['id', 'title', 'content', 'status', 'created_at']
+  static allowedFields = ['id', 'title', 'content', 'status', 'created_at']
 
   // Relationships that can be eager loaded
-  static $allowedIncludes = ['user', 'comments', 'tags', 'category']
+  static allowedIncludes = ['user', 'comments', 'tags', 'category']
 
   // Fields searched with ?search= parameter
-  static $allowedSearch = ['title', 'content', 'user.name']
+  static allowedSearch = ['title', 'content', 'user.name']
 }
 ```
 
@@ -56,7 +56,7 @@ GET /api/posts?filter[status]=published&filter[user_id]=1
 GET /api/posts?filter[status]=draft,published
 ```
 
-Only fields listed in `$allowedFilters` can be filtered.
+Only fields listed in `allowedFilters` can be filtered.
 
 When a filter value contains commas, the query builder produces a `WHERE col IN (...)` clause. Otherwise it produces a simple `WHERE col = ?` clause.
 
@@ -88,14 +88,14 @@ GET /api/posts?sort=-created_at
 GET /api/posts?sort=status,-created_at
 ```
 
-Only fields listed in `$allowedSorts` can be sorted. If no sort is specified, `$defaultSort` is used.
+Only fields listed in `allowedSorts` can be sorted. If no sort is specified, `defaultSort` is used.
 
 ### Default Sort
 
 Every model can specify a default sort that applies when no `?sort` parameter is provided:
 
 ```ts
-static $defaultSort = '-created_at'
+static defaultSort = '-created_at'
 ```
 
 The default sort supports the same comma-separated format as the query parameter. Use the `-` prefix for descending order.
@@ -108,7 +108,7 @@ Full-text search across configured fields:
 GET /api/posts?search=adonis
 ```
 
-Searches across all fields listed in `$allowedSearch`. The query builder produces an `OR ILIKE '%term%'` clause for each configured column, wrapped in a single `WHERE (...)` group.
+Searches across all fields listed in `allowedSearch`. The query builder produces an `OR ILIKE '%term%'` clause for each configured column, wrapped in a single `WHERE (...)` group.
 
 ### Relationship Search
 
@@ -116,7 +116,7 @@ You can search across relationships using dot notation:
 
 ```ts
 // Model config
-static $allowedSearch = ['title', 'content', 'user.name']
+static allowedSearch = ['title', 'content', 'user.name']
 ```
 
 ```bash title="terminal"
@@ -175,7 +175,7 @@ To return all results without pagination:
 
 ```ts
 export default class Tag extends compose(BaseModel, HasAgentCode) {
-  static $paginationEnabled = false
+  static paginationEnabled = false
 }
 ```
 
@@ -183,7 +183,7 @@ export default class Tag extends compose(BaseModel, HasAgentCode) {
 
 ```ts
 export default class Post extends compose(BaseModel, HasAgentCode) {
-  static $perPage = 25 // Default items per page (default is 15)
+  static perPage = 25 // Default items per page (default is 15)
 }
 ```
 
@@ -191,8 +191,8 @@ export default class Post extends compose(BaseModel, HasAgentCode) {
 
 | Scenario | Result |
 |----------|--------|
-| No `?per_page`, `$paginationEnabled = false` | Returns all results (no pagination) |
-| No `?per_page`, `$paginationEnabled = true` | Uses model's `$perPage` (default 15) |
+| No `?per_page`, `paginationEnabled = false` | Returns all results (no pagination) |
+| No `?per_page`, `paginationEnabled = true` | Uses model's `perPage` (default 15) |
 | `?per_page=20` | Overrides model default, paginates at 20 |
 | `?per_page=0` | Clamped to 1 |
 | `?per_page=500` | Clamped to 100 |
@@ -209,7 +209,7 @@ GET /api/posts?fields[posts]=id,title,status
 GET /api/posts?fields[posts]=id,title&fields[users]=id,name&include=user
 ```
 
-Only fields listed in `$allowedFields` can be selected.
+Only fields listed in `allowedFields` can be selected.
 
 The `id` column is always included automatically, even if not specified. This ensures relationships and pagination work correctly.
 
@@ -232,7 +232,7 @@ GET /api/posts?include=user,comments,tags
 GET /api/posts?include=comments.user
 ```
 
-Only relationships listed in `$allowedIncludes` can be loaded. Nested includes (e.g., `comments.user`) are supported via chained `preload` calls -- the top-level segment must be in the allowed list.
+Only relationships listed in `allowedIncludes` can be loaded. Nested includes (e.g., `comments.user`) are supported via chained `preload` calls -- the top-level segment must be in the allowed list.
 
 ### Count and Exists
 

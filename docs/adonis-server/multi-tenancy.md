@@ -150,7 +150,7 @@ A `before:create` hook automatically sets `organizationId` from the current HTTP
 
 **Global query scope:**
 
-The mixin overrides the model's `query()` method to automatically filter by `organization_id` when an HTTP context with an organization is available. This means every query for the model is tenant-scoped without any manual intervention:
+The mixin uses Lucid hooks (`before('find')`, `before('fetch')`, `before('paginate')`) to automatically filter by `organization_id` when an HTTP context with an organization is available. This means every query for the model is tenant-scoped without any manual intervention:
 
 ```ts
 // Automatically scoped to the current organization

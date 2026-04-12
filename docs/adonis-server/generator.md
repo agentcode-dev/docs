@@ -28,8 +28,8 @@ The generator can create three types of resources:
 ### Model (with Migration)
 
 Generates a complete AgentCode-ready model file and its corresponding database migration. The model extends `AgentCodeModel` and includes:
-- `$allowedFilters`, `$allowedSorts`, `$defaultSort`, `$allowedIncludes`, `$allowedFields`, `$allowedSearch`
-- `$validationSchema` (VineJS type/format schemas)
+- `allowedFilters`, `allowedSorts`, `defaultSort`, `allowedIncludes`, `allowedFields`, `allowedSearch`
+- `validationSchema` (VineJS type/format schemas)
 - Lucid column decorators with proper TypeScript types
 - Relationship declarations for foreign key columns
 - Soft delete support (optional)
@@ -142,7 +142,7 @@ The generator supports the following column types:
 For `references` columns, the generator automatically:
 - Creates a foreign key constraint in the migration
 - Generates a `@belongsTo` relationship on the model
-- Adds the related model name to `$allowedIncludes`
+- Adds the related model name to `allowedIncludes`
 
 ### Step 5: Additional Options
 
@@ -153,7 +153,7 @@ Additional options
   [ ] Add audit trail
 ```
 
-- **Soft deletes** -- adds `static $softDeletes = true` and a `deleted_at` column
+- **Soft deletes** -- adds `static softDeletes = true` and a `deleted_at` column
 - **Generate policy** -- creates a policy file alongside the model
 - **Audit trail** -- adds the `HasAuditTrail` mixin
 
@@ -242,15 +242,15 @@ import User from '#models/user'
 export default class BlogPost extends compose(AgentCodeModel, BelongsToOrganization) {
   static table = 'blog_posts'
 
-  static $softDeletes = true
-  static $allowedFilters = ['title', 'user_id']
-  static $allowedSorts = ['title', 'user_id', 'created_at']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user']
-  static $allowedFields = ['id', 'title', 'content', 'user_id', 'created_at']
-  static $allowedSearch = ['title', 'content']
+  static softDeletes = true
+  static allowedFilters = ['title', 'user_id']
+  static allowedSorts = ['title', 'user_id', 'created_at']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user']
+  static allowedFields = ['id', 'title', 'content', 'user_id', 'created_at']
+  static allowedSearch = ['title', 'content']
 
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     user_id: vine.number(),

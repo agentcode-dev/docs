@@ -35,7 +35,7 @@ export default class Post extends compose(BaseModel, HasAgentCode, HasAuditTrail
   declare updatedAt: DateTime
 
   // Exclude sensitive fields from audit logs
-  static $auditExclude = ['password', 'remember_token']
+  static auditExclude = ['password', 'remember_token']
 }
 ```
 
@@ -82,11 +82,11 @@ The `auditableType` and `auditableId` columns form a polymorphic reference to th
 
 ## Excluding Fields
 
-By default, the `password` and `remember_token` fields are excluded from audit log snapshots. Override the `$auditExclude` static property to customize which fields are excluded:
+By default, the `password` and `remember_token` fields are excluded from audit log snapshots. Override the `auditExclude` static property to customize which fields are excluded:
 
 ```ts title="app/models/user.ts"
 export default class User extends compose(BaseModel, HasAuditTrail) {
-  static $auditExclude = ['password', 'remember_token', 'api_token', 'stripe_secret']
+  static auditExclude = ['password', 'remember_token', 'api_token', 'stripe_secret']
 }
 ```
 

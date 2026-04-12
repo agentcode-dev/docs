@@ -8,7 +8,7 @@ title: Validation
 AgentCode provides a two-layer validation system:
 
 1. **Policy-driven field permissions** — the policy determines which fields each user is allowed to submit for create and update actions
-2. **VineJS schemas** (`$validationSchema`) — type and format validation using AdonisJS's native [VineJS](https://vinejs.dev/) library
+2. **VineJS schemas** (`validationSchema`) — type and format validation using AdonisJS's native [VineJS](https://vinejs.dev/) library
 
 ## How It Works
 
@@ -16,10 +16,10 @@ When a store or update request is received, AgentCode follows this process:
 
 1. **Resolve permitted fields** — calls `permittedAttributesForCreate(user)` or `permittedAttributesForUpdate(user)` on the policy to determine which fields the user is allowed to submit
 2. **Check for forbidden fields** — if the request contains fields not in the permitted list, returns **403 Forbidden** with a message listing the forbidden fields
-3. **Run VineJS validation** — for non-null values that have a `$validationSchema` entry, validates type/format constraints
+3. **Run VineJS validation** — for non-null values that have a `validationSchema` entry, validates type/format constraints
 4. **Return result** — `{ valid: true, data }` or `{ valid: false, errors }`
 
-## VineJS Schema (`$validationSchema`)
+## VineJS Schema (`validationSchema`)
 
 Define per-field type constraints using VineJS schema builders on your model:
 
@@ -28,7 +28,7 @@ import vine from '@vinejs/vine'
 import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Post extends AgentCodeModel {
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
@@ -134,7 +134,7 @@ export default class Article extends AgentCodeModel {
   declare updatedAt: DateTime
 
   // -- Type/format schemas (VineJS) --
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     body: vine.string(),
     status: vine.enum(['draft', 'review', 'published']),

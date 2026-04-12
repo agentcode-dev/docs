@@ -7,6 +7,40 @@ title: Route Groups
 
 Route groups let you register the same models under multiple URL prefixes, each with its own middleware stack and authentication behavior. This enables hybrid routing where different parts of your application serve the same data with different access rules.
 
+## Route Registration with `agentcodeRoutes()`
+
+The recommended way to register AgentCode routes is to use the `agentcodeRoutes()` helper in your `start/routes.ts` file. This helper reads your configuration and registers all CRUD routes, auth routes, invitation routes, and nested operation routes automatically:
+
+```ts title="start/routes.ts"
+import router from '@adonisjs/core/services/router'
+import { agentcodeRoutes } from '@agentcode-dev/agentcode-adonisjs/route_helper'
+import { middleware } from '#start/kernel'
+
+agentcodeRoutes(router, middleware, {
+  config: {
+    models: {
+      projects: true,
+      tasks: true,
+      comments: true,
+    },
+    routeGroups: {
+      tenant: { prefix: ':organization' },
+    },
+    nested: { path: 'nested' },
+  },
+})
+```
+
+The `agentcodeRoutes()` helper accepts three arguments:
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `router` | `Router` | The AdonisJS router instance |
+| `middleware` | `MiddlewareStore` | The middleware store from `#start/kernel` |
+| `config` | `object` | Configuration object with `models`, `routeGroups`, and `nested` settings |
+
+For `models`, you can pass `true` as the value to use the default model import convention, or pass a full configuration object.
+
 ## Configuration
 
 Define route groups in `config/agentcode.ts`:

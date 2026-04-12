@@ -21,7 +21,7 @@ AgentCode auto-generates a complete REST API from your model definitions. Here i
 | 7 | **Cross-Tenant FK Validation** | Foreign key references validated to belong to current organization, even through indirect FK relationships. |
 | 8 | **Filtering** | `?filter[field]=value` with AND logic. Comma-separated values for OR (`?filter[status]=draft,published`). |
 | 9 | **Sorting** | `?sort=field` (asc) or `?sort=-field` (desc). Multiple: `?sort=-created_at,title`. |
-| 10 | **Full-Text Search** | `?search=term` across `$allowedSearch` fields. Supports relationship dot notation (`user.name`). |
+| 10 | **Full-Text Search** | `?search=term` across `allowedSearch` fields. Supports relationship dot notation (`user.name`). |
 | 11 | **Pagination** | `?page=N&per_page=N`. Metadata in response headers (`X-Current-Page`, `X-Last-Page`, `X-Per-Page`, `X-Total`). Per-page clamped 1–100. |
 | 12 | **Field Selection (Sparse Fieldsets)** | `?fields[posts]=id,title,status` to reduce payload. Works with relationships. |
 | 13 | **Eager Loading (Includes)** | `?include=user,comments` with nested support (`comments.user`). Count (`commentsCount`) and existence (`commentsExists`) suffixes. Authorization checked per include. |
@@ -32,11 +32,11 @@ AgentCode auto-generates a complete REST API from your model definitions. Here i
 | 18 | **Audit Trail** | `HasAuditTrail` mixin logs all CRUD events with old/new values, user, IP, user-agent, and organization context. Fail-safe (errors never break CRUD). |
 | 19 | **Nested Operations** | `POST /nested` for atomic multi-model transactions. Create and update in batches. All-or-nothing rollback. |
 | 20 | **Invitations** | Token-based invitation system with create, resend, cancel, and accept endpoints. Configurable expiration and role assignment. |
-| 21 | **Hidden Columns** | Base hidden columns (password, timestamps) + model-level (`$additionalHiddenColumns`) + policy-level dynamic hiding per role. |
+| 21 | **Hidden Columns** | Base hidden columns (password, timestamps) + model-level (`additionalHiddenColumns`) + policy-level dynamic hiding per role. |
 | 22 | **Auto-Scope Discovery** | `HasAutoScope` mixin auto-registers scopes by naming convention (`app/models/scopes/{ModelName}Scope`). |
 | 23 | **UUID Primary Keys** | `HasUuid` mixin for auto-generated UUID via `crypto.randomUUID()`. |
-| 24 | **Middleware Support** | Global model middleware (`$middleware`) and per-action middleware (`$middlewareActions`). |
-| 25 | **Action Exclusion** | `$exceptActions` to disable specific CRUD routes per model. |
+| 24 | **Middleware Support** | Global model middleware (`routeMiddleware`) and per-action middleware (`middlewareActions`). |
+| 25 | **Action Exclusion** | `exceptActions` to disable specific CRUD routes per model. |
 | 26 | **Generator CLI** | `agentcode:install` (setup), `agentcode:generate` (scaffold model/policy/scope), `agentcode:export-postman` (API collection), `agentcode:invitation-link` (test invitations). |
 | 27 | **Postman Export** | Auto-generated Postman Collection v2.1 with all endpoints, auth, example bodies, and filter/sort/include variants. |
 | 28 | **Blueprint (YAML Code Generation)** | Define models, columns, relationships, and role-based permissions in YAML files. `agentcode:blueprint` generates models, migrations, policies, tests, and seeders from these definitions. Incremental via manifest tracking. |
@@ -192,17 +192,17 @@ export default class Post extends AgentCodeModel {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
 
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
   }
 
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title', 'updated_at']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user', 'comments']
-  static $allowedSearch = ['title', 'content']
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title', 'updated_at']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user', 'comments']
+  static allowedSearch = ['title', 'content']
 
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
@@ -277,7 +277,7 @@ export default class Post extends AgentCodeModel {
 
 | Mixin | Purpose |
 |---|---|
-| `HasAgentCode` | Query builder DSL (`$allowedFilters`, `$allowedSorts`, etc.) |
+| `HasAgentCode` | Query builder DSL (`allowedFilters`, `allowedSorts`, etc.) |
 | `HasValidation` | VineJS type/format validation with policy-driven field permissions |
 | `HidableColumns` | Dynamic column hiding from API responses |
 | `HasAutoScope` | Auto-discovery of `app/models/scopes/{Model}Scope` classes |
@@ -312,17 +312,17 @@ Core mixin for the REST API layer. **Included in AgentCodeModel.**
 
 ```ts
 export default class Post extends AgentCodeModel {
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user', 'comments']
-  static $allowedSearch = ['title', 'content']
-  static $allowedFields = ['id', 'title', 'content', 'status']
-  static $paginationEnabled = true
-  static $perPage = 20
-  static $middleware = []
-  static $middlewareActions = {}
-  static $exceptActions = []
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user', 'comments']
+  static allowedSearch = ['title', 'content']
+  static allowedFields = ['id', 'title', 'content', 'status']
+  static paginationEnabled = true
+  static perPage = 20
+  static routeMiddleware = []
+  static middlewareActions = {}
+  static exceptActions = []
 }
 ```
 
@@ -334,7 +334,7 @@ VineJS type/format validation. **Included in AgentCodeModel.**
 import vine from '@vinejs/vine'
 
 export default class Post extends AgentCodeModel {
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
@@ -348,14 +348,14 @@ Dynamic column hiding. **Included in AgentCodeModel.**
 
 ```ts
 export default class User extends AgentCodeModel {
-  static $additionalHiddenColumns = ['api_token', 'stripe_id']
+  static additionalHiddenColumns = ['api_token', 'stripe_id']
 }
 ```
 
 Layers of hidden columns (applied in order):
 
 1. **Base hidden columns** (always hidden): `password`, `rememberToken`, `createdAt`, `updatedAt`, `deletedAt`
-2. **Model-level** via `$additionalHiddenColumns`
+2. **Model-level** via `additionalHiddenColumns`
 3. **Policy-level blacklist** via `hiddenAttributesForShow()`
 4. **Policy-level whitelist** via `permittedAttributesForShow()`
 
@@ -422,7 +422,7 @@ import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_m
 import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class User extends compose(AgentCodeModel, HasAuditTrail) {
-  static $auditExclude = ['password', 'remember_token', 'api_token']
+  static auditExclude = ['password', 'remember_token', 'api_token']
 }
 ```
 
@@ -469,22 +469,22 @@ export default class Post extends compose(AgentCodeModel, BelongsToOrganization)
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `$allowedFilters` | `string[]` | `[]` | Fields available for `?filter[field]=value` |
-| `$allowedSorts` | `string[]` | `[]` | Fields available for `?sort=field` |
-| `$defaultSort` | `string` | `'-created_at'` | Sort when no `?sort` provided |
-| `$allowedFields` | `string[]` | `[]` | Fields selectable via `?fields[model]=field1,field2` |
-| `$allowedIncludes` | `string[]` | `[]` | Relationships for `?include=relation` |
-| `$allowedSearch` | `string[]` | `[]` | Fields searched with `?search=term` |
-| `$paginationEnabled` | `boolean` | `true` | Enables/disables pagination |
-| `$perPage` | `number` | `15` | Records per page |
-| `$softDeletes` | `boolean` | `false` | Enables soft delete endpoints |
-| `$middleware` | `string[]` | `[]` | Middleware for all routes |
-| `$middlewareActions` | `Record<string, string[]>` | `{}` | Middleware for specific actions |
-| `$exceptActions` | `string[]` | `[]` | CRUD actions to exclude |
-| `$validationSchema` | `Record<string, VineType>` | `{}` | VineJS schemas per field |
-| `$additionalHiddenColumns` | `string[]` | `[]` | Extra columns hidden from responses |
-| `$auditExclude` | `string[]` | `['password', 'remember_token']` | Fields excluded from audit logs |
-| `$policy` | `() => Promise<any>` | `undefined` | Lazy import to policy class |
+| `allowedFilters` | `string[]` | `[]` | Fields available for `?filter[field]=value` |
+| `allowedSorts` | `string[]` | `[]` | Fields available for `?sort=field` |
+| `defaultSort` | `string` | `'-created_at'` | Sort when no `?sort` provided |
+| `allowedFields` | `string[]` | `[]` | Fields selectable via `?fields[model]=field1,field2` |
+| `allowedIncludes` | `string[]` | `[]` | Relationships for `?include=relation` |
+| `allowedSearch` | `string[]` | `[]` | Fields searched with `?search=term` |
+| `paginationEnabled` | `boolean` | `true` | Enables/disables pagination |
+| `perPage` | `number` | `15` | Records per page |
+| `softDeletes` | `boolean` | `false` | Enables soft delete endpoints |
+| `routeMiddleware` | `string[]` | `[]` | Middleware for all routes |
+| `middlewareActions` | `Record<string, string[]>` | `{}` | Middleware for specific actions |
+| `exceptActions` | `string[]` | `[]` | CRUD actions to exclude |
+| `validationSchema` | `Record<string, VineType>` | `{}` | VineJS schemas per field |
+| `additionalHiddenColumns` | `string[]` | `[]` | Extra columns hidden from responses |
+| `auditExclude` | `string[]` | `['password', 'remember_token']` | Fields excluded from audit logs |
+| `policy` | `() => Promise<any>` | `undefined` | Lazy import to policy class |
 
 ### Relationships
 
@@ -509,7 +509,7 @@ export default class Post extends AgentCodeModel {
 }
 ```
 
-Relationships must be listed in `$allowedIncludes` to be available via `?include=`.
+Relationships must be listed in `allowedIncludes` to be available via `?include=`.
 
 ### Customizing the Base Model
 
@@ -646,11 +646,11 @@ export default class PostPolicy extends ResourcePolicy {
 
 ```ts
 export default class Post extends AgentCodeModel {
-  static $policy = () => import('#policies/post_policy')
+  static policy = () => import('#policies/post_policy')
 }
 ```
 
-The `$policy` property can be:
+The `policy` property can be:
 - An async import function (recommended): `() => import('#policies/post_policy')`
 - A policy class reference: `PostPolicy`
 - A policy instance: `new PostPolicy()`
@@ -720,7 +720,7 @@ When `permittedAttributesForShow` returns a non-wildcard list and `hiddenAttribu
 
 ### No Policy Behavior
 
-If a model does not define `$policy`, **all actions are allowed**.
+If a model does not define `policy`, **all actions are allowed**.
 
 ### Slug Resolution
 
@@ -741,7 +741,7 @@ If not set, AgentCode auto-resolves from the config models map.
 ### Two-Layer Validation System
 
 1. **Policy-driven field permissions** -- which fields each user is allowed to submit
-2. **VineJS schemas** (`$validationSchema`) -- type and format validation
+2. **VineJS schemas** (`validationSchema`) -- type and format validation
 
 ### Validation Flow
 
@@ -756,7 +756,7 @@ If not set, AgentCode auto-resolves from the config models map.
 import vine from '@vinejs/vine'
 
 export default class Post extends AgentCodeModel {
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     status: vine.enum(['draft', 'published', 'archived']),
@@ -810,7 +810,7 @@ import vine from '@vinejs/vine'
 import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_model'
 
 export default class Article extends AgentCodeModel {
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     body: vine.string(),
     status: vine.enum(['draft', 'review', 'published']),
@@ -818,7 +818,7 @@ export default class Article extends AgentCodeModel {
     author_email: vine.string().email(),
   }
 
-  static $policy = () => import('#policies/article_policy')
+  static policy = () => import('#policies/article_policy')
 }
 ```
 
@@ -852,12 +852,12 @@ export default class ArticlePolicy extends ResourcePolicy {
 
 ```ts
 export default class Post extends AgentCodeModel {
-  static $allowedFilters = ['status', 'user_id', 'category_id']
-  static $allowedSorts = ['created_at', 'title', 'updated_at']
-  static $defaultSort = '-created_at'
-  static $allowedFields = ['id', 'title', 'content', 'status']
-  static $allowedIncludes = ['user', 'comments', 'tags', 'category']
-  static $allowedSearch = ['title', 'content', 'user.name']
+  static allowedFilters = ['status', 'user_id', 'category_id']
+  static allowedSorts = ['created_at', 'title', 'updated_at']
+  static defaultSort = '-created_at'
+  static allowedFields = ['id', 'title', 'content', 'status']
+  static allowedIncludes = ['user', 'comments', 'tags', 'category']
+  static allowedSearch = ['title', 'content', 'user.name']
 }
 ```
 
@@ -885,10 +885,10 @@ GET /api/posts?sort=status,-created_at            # multiple
 GET /api/posts?search=adonis
 ```
 
-Produces `OR ILIKE '%term%'` for each `$allowedSearch` column. Supports dot notation for relationships:
+Produces `OR ILIKE '%term%'` for each `allowedSearch` column. Supports dot notation for relationships:
 
 ```ts
-static $allowedSearch = ['title', 'content', 'user.name']
+static allowedSearch = ['title', 'content', 'user.name']
 ```
 
 ### Pagination
@@ -908,7 +908,7 @@ X-Total: 195
 
 `per_page` is clamped to [1, 100].
 
-Disable pagination: `static $paginationEnabled = false`
+Disable pagination: `static paginationEnabled = false`
 
 ### Field Selection
 
@@ -993,7 +993,7 @@ Skipped subdomains: `www`, `app`, `api`, `localhost`, `127.0.0.1`.
 
 **Auto-sets `organizationId` on create:** `before:create` hook sets from `ctx.organization.id`.
 
-**Global query scope:** Automatically filters by `organization_id` in HTTP context:
+**Global query scope:** Uses Lucid hooks (`before('find')`, `before('fetch')`, `before('paginate')`) to automatically filter by `organization_id` in HTTP context:
 
 ```ts
 const posts = await Post.query().where('status', 'published')
@@ -1045,6 +1045,25 @@ Both middleware classes verify user belongs to the resolved organization:
 ---
 
 ## 7. Route Groups
+
+### Route Registration with `agentcodeRoutes()`
+
+The recommended way to register routes is via the `agentcodeRoutes()` helper in `start/routes.ts`:
+
+```ts
+// start/routes.ts
+import router from '@adonisjs/core/services/router'
+import { agentcodeRoutes } from '@agentcode-dev/agentcode-adonisjs/route_helper'
+import { middleware } from '#start/kernel'
+
+agentcodeRoutes(router, middleware, {
+  config: {
+    models: { projects: true, tasks: true },
+    routeGroups: { tenant: { prefix: ':organization' } },
+    nested: { path: 'nested' },
+  },
+})
+```
 
 ### Configuration
 
@@ -1115,7 +1134,7 @@ Literal prefixes (e.g., `admin`, `public`) register **before** parameterized pre
 import { DateTime } from 'luxon'
 
 export default class Post extends AgentCodeModel {
-  static $softDeletes = true
+  static softDeletes = true
 
   @column.dateTime()
   declare deletedAt: DateTime | null
@@ -1141,7 +1160,7 @@ Standard `DELETE /api/posts/:id` sets `deleted_at` (soft delete).
 ### Excluding Specific Endpoints
 
 ```ts
-static $exceptActions = ['forceDelete'] // keep trashed and restore, no force-delete
+static exceptActions = ['forceDelete'] // keep trashed and restore, no force-delete
 ```
 
 ### Audit Trail Integration
@@ -1162,7 +1181,7 @@ import AgentCodeModel from '@agentcode-dev/agentcode-adonisjs/models/agentcode_m
 import { HasAuditTrail } from '@agentcode-dev/agentcode-adonisjs/mixins/has_audit_trail'
 
 export default class Post extends compose(AgentCodeModel, HasAuditTrail) {
-  static $auditExclude = ['password', 'remember_token']
+  static auditExclude = ['password', 'remember_token']
 }
 ```
 
@@ -1399,7 +1418,7 @@ HTTP Request
 1. **Route Match** -- AdonisJS matches URL to `ResourcesController.{action}()`. Model slug stored in route metadata.
 2. **Auth Middleware** -- Verifies Bearer token, attaches user to `ctx.auth.user`. Skipped for `public` group.
 3. **Route Group Middleware** -- Runs middleware from config. For `tenant`, resolves organization.
-4. **Model Middleware** -- Per-model middleware from `$middleware` and `$middlewareActions`.
+4. **Model Middleware** -- Per-model middleware from `routeMiddleware` and `middlewareActions`.
 5. **Model Resolution** -- Lazy import from `config/agentcode.ts`:
    ```ts
    const loader = config.models[slug]
@@ -1526,7 +1545,7 @@ export default class PostScope {
 | `uuid` | `UUID` | `string` | `vine.string()` |
 | `references` | `INTEGER` (FK) | `number` | `vine.number()` |
 
-For `references`, the generator auto-creates FK constraint, `@belongsTo` relationship, and `$allowedIncludes` entry.
+For `references`, the generator auto-creates FK constraint, `@belongsTo` relationship, and `allowedIncludes` entry.
 
 ### Auto-Registration
 
@@ -1586,11 +1605,11 @@ table: posts                         # Optional — defaults to slug
 
 options:
   belongs_to_organization: true      # Default: false — adds BelongsToOrganization mixin
-  soft_deletes: true                 # Default: true — adds $softDeletes = true
+  soft_deletes: true                 # Default: true — adds softDeletes = true
   audit_trail: true                  # Default: false — adds HasAuditTrail mixin
   owner: null                        # Default: null
   except_actions: []                 # Default: [] — actions to exclude from routes
-  pagination: true                   # Default: false — enables $paginationEnabled
+  pagination: true                   # Default: false — enables paginationEnabled
   per_page: 25                       # Default: 25
 
 columns:
@@ -1604,15 +1623,15 @@ columns:
     unique: false                    # Default: false
     index: false                     # Default: false
     default: null                    # Default: null
-    filterable: true                 # Default: false — adds to $allowedFilters
-    sortable: true                   # Default: false — adds to $allowedSorts
-    searchable: false                # Default: false — adds to $allowedSearch
+    filterable: true                 # Default: false — adds to allowedFilters
+    sortable: true                   # Default: false — adds to allowedSorts
+    searchable: false                # Default: false — adds to allowedSearch
     precision: 10                    # For decimal only
     scale: 2                         # For decimal only
 
   author_id:
     type: foreignId
-    foreign_model: User              # Required for foreignId — creates @belongsTo + $allowedIncludes
+    foreign_model: User              # Required for foreignId — creates @belongsTo + allowedIncludes
 
 relationships:                       # Optional explicit relationships
   - type: belongsTo
@@ -2208,12 +2227,12 @@ export default class TripScope {
 
 ### Filtering on Related Models
 
-Use dot notation in `$allowedFilters` for relationship-based filtering:
+Use dot notation in `allowedFilters` for relationship-based filtering:
 
 ```ts
 export default class Post extends AgentCodeModel {
-  static $allowedFilters = ['status', 'user_id', 'category_id']
-  static $allowedSearch = ['title', 'content', 'user.name', 'category.name']
+  static allowedFilters = ['status', 'user_id', 'category_id']
+  static allowedSearch = ['title', 'content', 'user.name', 'category.name']
 }
 ```
 
@@ -2233,7 +2252,7 @@ GET /api/posts?include=comments.user
 GET /api/posts?include=comments.user,tags
 ```
 
-The top-level relationship must be in `$allowedIncludes`. Include authorization checks permissions on **both** the parent and nested resources.
+The top-level relationship must be in `allowedIncludes`. Include authorization checks permissions on **both** the parent and nested resources.
 
 ### Count and Exists
 
@@ -2304,7 +2323,7 @@ All read queries are automatically scoped to the current organization. Even if a
 
 ### Best Practices
 
-1. **Never** include `organization_id` in `$validationSchema`
+1. **Never** include `organization_id` in `validationSchema`
 2. **Never** include `organization_id` in `permittedAttributesForCreate` or `permittedAttributesForUpdate`
 3. **Always** use `BelongsToOrganization` mixin on tenant-scoped models
 4. **Always** use a `tenant` route group with the resolve middleware
@@ -2722,7 +2741,7 @@ A: Merges your values with sensible defaults. Only specify what you want to over
 A: `compose(AgentCodeModel, HasAuditTrail, BelongsToOrganization)`
 
 **Q: What columns are hidden by default?**
-A: `password`, `rememberToken`, `createdAt`, `updatedAt`, `deletedAt`. Add more via `$additionalHiddenColumns`.
+A: `password`, `rememberToken`, `createdAt`, `updatedAt`, `deletedAt`. Add more via `additionalHiddenColumns`.
 
 **Q: Do I need to declare all static properties?**
 A: No. Only declare what differs from defaults. Defaults: empty arrays, `true` for pagination, `15` for perPage, `'-created_at'` for defaultSort.
@@ -2734,7 +2753,7 @@ A: The key becomes the slug: `'blog-posts': () => import('#models/blog_post')` c
 A: Override `agentcodeComputedAttributes()` in your model: `agentcodeComputedAttributes(): Record<string, any> { return { my_attr: this.myMethod() } }`. These are merged BEFORE policy filtering so they respect blacklist/whitelist. Do NOT override `serializeWithHidden()` directly — spreading after `super.serializeWithHidden()` bypasses policy security.
 
 **Q: Can I exclude specific CRUD actions?**
-A: Yes: `static $exceptActions = ['store', 'update', 'destroy']`
+A: Yes: `static exceptActions = ['store', 'update', 'destroy']`
 
 ### Policies & Permissions
 
@@ -2745,7 +2764,7 @@ export default class PostPolicy extends ResourcePolicy {
   static resourceSlug = 'posts'
 }
 ```
-Register: `static $policy = () => import('#policies/post_policy')`
+Register: `static policy = () => import('#policies/post_policy')`
 
 **Q: How do wildcards work?**
 A: `*` = everything. `posts.*` = all actions on posts.
@@ -2771,7 +2790,7 @@ A: AgentCode auto-resolves from config. Explicit is better.
 ### Validation
 
 **Q: Where do I define validation -- model or policy?**
-A: Both. Model `$validationSchema` for format (VineJS). Policy `permittedAttributesForCreate/Update` for field access.
+A: Both. Model `validationSchema` for format (VineJS). Policy `permittedAttributesForCreate/Update` for field access.
 
 **Q: Should I add `.optional()` or `.nullable()` to VineJS schemas?**
 A: No. Presence is controlled by policy permitted fields.
@@ -2791,10 +2810,10 @@ A: Comma-separated: `?filter[status]=draft,published` creates `WHERE IN`.
 A: Silently ignored. Security feature.
 
 **Q: How do I search across relationships?**
-A: Dot notation in `$allowedSearch`: `'user.name'` resolves via `whereHas`.
+A: Dot notation in `allowedSearch`: `'user.name'` resolves via `whereHas`.
 
 **Q: Can I load nested relationships?**
-A: Yes: `?include=comments.user`. Top-level must be in `$allowedIncludes`.
+A: Yes: `?include=comments.user`. Top-level must be in `allowedIncludes`.
 
 **Q: How do I get record counts?**
 A: `?include=commentsCount` or `?include=commentsExists`.
@@ -2831,7 +2850,7 @@ A: Under the `tenant` route group at `/api/:organization/invitations`.
 ### Soft Deletes
 
 **Q: How do I enable soft deletes?**
-A: `static $softDeletes = true` + `deletedAt: DateTime | null` column + migration `deleted_at`.
+A: `static softDeletes = true` + `deletedAt: DateTime | null` column + migration `deleted_at`.
 
 **Q: What permissions are needed?**
 A: `posts.trashed`, `posts.restore`, `posts.forceDelete`.
@@ -2982,24 +3001,24 @@ export default class Post extends compose(AgentCodeModel, HasAuditTrail, Belongs
   @column.dateTime()
   declare deletedAt: DateTime | null
 
-  static $softDeletes = true
+  static softDeletes = true
 
-  static $validationSchema = {
+  static validationSchema = {
     title: vine.string().maxLength(255),
     content: vine.string(),
     excerpt: vine.string().maxLength(500),
     status: vine.enum(['draft', 'published', 'archived']),
   }
 
-  static $allowedFilters = ['status', 'user_id']
-  static $allowedSorts = ['created_at', 'title', 'updated_at']
-  static $defaultSort = '-created_at'
-  static $allowedFields = ['id', 'title', 'content', 'excerpt', 'status', 'created_at']
-  static $allowedIncludes = ['user', 'comments', 'tags']
-  static $allowedSearch = ['title', 'content', 'excerpt']
-  static $perPage = 20
+  static allowedFilters = ['status', 'user_id']
+  static allowedSorts = ['created_at', 'title', 'updated_at']
+  static defaultSort = '-created_at'
+  static allowedFields = ['id', 'title', 'content', 'excerpt', 'status', 'created_at']
+  static allowedIncludes = ['user', 'comments', 'tags']
+  static allowedSearch = ['title', 'content', 'excerpt']
+  static perPage = 20
 
-  static $policy = () => import('#policies/post_policy')
+  static policy = () => import('#policies/post_policy')
 
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
@@ -3044,18 +3063,18 @@ export default class Comment extends compose(AgentCodeModel, HasAuditTrail, Belo
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
 
-  static $validationSchema = {
+  static validationSchema = {
     body: vine.string().maxLength(5000),
     post_id: vine.number(),
   }
 
-  static $allowedFilters = ['post_id', 'user_id']
-  static $allowedSorts = ['created_at']
-  static $defaultSort = '-created_at'
-  static $allowedIncludes = ['user', 'post']
-  static $allowedSearch = ['body']
+  static allowedFilters = ['post_id', 'user_id']
+  static allowedSorts = ['created_at']
+  static defaultSort = '-created_at'
+  static allowedIncludes = ['user', 'post']
+  static allowedSearch = ['body']
 
-  static $policy = () => import('#policies/comment_policy')
+  static policy = () => import('#policies/comment_policy')
 
   // Organization path auto-detected: Comment -> post -> organization
   @belongsTo(() => User)
@@ -3085,19 +3104,19 @@ export default class Category extends AgentCodeModel {
   @column()
   declare description: string
 
-  static $validationSchema = {
+  static validationSchema = {
     name: vine.string().maxLength(100),
     slug: vine.string().maxLength(100),
     description: vine.string().maxLength(500),
   }
 
-  static $allowedFilters = ['name']
-  static $allowedSorts = ['name']
-  static $defaultSort = 'name'
-  static $allowedSearch = ['name', 'description']
-  static $paginationEnabled = false
+  static allowedFilters = ['name']
+  static allowedSorts = ['name']
+  static defaultSort = 'name'
+  static allowedSearch = ['name', 'description']
+  static paginationEnabled = false
 
-  static $policy = () => import('#policies/category_policy')
+  static policy = () => import('#policies/category_policy')
 }
 ```
 
@@ -3117,16 +3136,16 @@ export default class Tag extends AgentCodeModel {
   @column()
   declare slug: string
 
-  static $validationSchema = {
+  static validationSchema = {
     name: vine.string().maxLength(100),
     slug: vine.string().maxLength(100),
   }
 
-  static $allowedFilters = ['name']
-  static $allowedSorts = ['name']
-  static $defaultSort = 'name'
-  static $allowedSearch = ['name']
-  static $paginationEnabled = false
+  static allowedFilters = ['name']
+  static allowedSorts = ['name']
+  static defaultSort = 'name'
+  static allowedSearch = ['name']
+  static paginationEnabled = false
 }
 ```
 
@@ -3164,17 +3183,17 @@ export default class User extends compose(AgentCodeModel, HasPermissions, HasAud
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime
 
-  static $auditExclude = ['password', 'remember_token', 'api_token']
+  static auditExclude = ['password', 'remember_token', 'api_token']
 
-  static $validationSchema = {
+  static validationSchema = {
     name: vine.string().maxLength(255),
     email: vine.string().email(),
   }
 
-  static $allowedFilters = ['name', 'email']
-  static $allowedSorts = ['created_at', 'name']
-  static $defaultSort = 'name'
-  static $allowedSearch = ['name', 'email']
+  static allowedFilters = ['name', 'email']
+  static allowedSorts = ['created_at', 'name']
+  static defaultSort = 'name'
+  static allowedSearch = ['name', 'email']
 
   @hasMany(() => UserRole)
   declare userRoles: HasMany<typeof UserRole>

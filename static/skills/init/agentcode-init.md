@@ -458,7 +458,7 @@ Request
 | 7 | **Cross-Tenant FK Validation** | `exists:` rules auto-scoped to current organization |
 | 8 | **Filtering** | `?filter[field]=value` with AND/OR logic |
 | 9 | **Sorting** | `?sort=field` or `?sort=-field`, supports multiple fields |
-| 10 | **Full-Text Search** | `?search=term` across `$allowedSearch` fields |
+| 10 | **Full-Text Search** | `?search=term` across `allowedSearch` fields |
 | 11 | **Pagination** | `?page=N&per_page=N` with metadata headers |
 | 12 | **Field Selection** | `?fields[posts]=id,title` to reduce payload |
 | 13 | **Eager Loading** | `?include=user,comments` with nested support and count/exists |
@@ -473,7 +473,7 @@ Request
 | 22 | **Auto-Scope Discovery** | HasAutoScope trait auto-registers scopes by naming convention |
 | 23 | **UUID Primary Keys** | HasUuid trait for auto-generated UUID PKs |
 | 24 | **Middleware Support** | Global and per-action middleware on models |
-| 25 | **Action Exclusion** | `$exceptActions` to disable specific CRUD routes |
+| 25 | **Action Exclusion** | `exceptActions` to disable specific CRUD routes |
 | 26 | **Generator CLI** | `agentcode:install`, `agentcode:generate`, `agentcode:export-postman` |
 | 27 | **Postman Export** | Auto-generated Postman Collection v2.1 |
 | 28 | **Blueprint** | YAML to policies, tests, seeders. Deterministic, zero AI tokens |
@@ -532,12 +532,12 @@ protected $validationRulesStore = ['title', 'body'];
 protected $validationRulesUpdate = ['title'];
 
 // Query builder configuration
-protected static $allowedFilters  = ['status', 'category_id'];
-protected static $allowedSorts    = ['title', 'created_at'];
-protected static $defaultSort     = '-created_at';
-protected static $allowedFields   = ['id', 'title', 'body'];
-protected static $allowedIncludes = ['author', 'comments'];
-protected static $allowedSearch   = ['title', 'body'];
+protected static allowedFilters  = ['status', 'category_id'];
+protected static allowedSorts    = ['title', 'created_at'];
+protected static defaultSort     = '-created_at';
+protected static allowedFields   = ['id', 'title', 'body'];
+protected static allowedIncludes = ['author', 'comments'];
+protected static allowedSearch   = ['title', 'body'];
 ```
 
 ### Role-Based Validation
@@ -942,12 +942,12 @@ class Contract extends Model
     ];
 
     // Query builder config
-    protected static $allowedFilters  = ['status', 'counterparty_name'];
-    protected static $allowedSorts    = ['title', 'total_value', 'start_date', 'created_at'];
-    protected static $defaultSort     = '-created_at';
-    protected static $allowedFields   = ['id', 'title', 'counterparty_name', 'total_value', 'status', 'start_date', 'end_date'];
-    protected static $allowedIncludes = ['organization', 'clauses'];
-    protected static $allowedSearch   = ['title', 'counterparty_name'];
+    protected static allowedFilters  = ['status', 'counterparty_name'];
+    protected static allowedSorts    = ['title', 'total_value', 'start_date', 'created_at'];
+    protected static defaultSort     = '-created_at';
+    protected static allowedFields   = ['id', 'title', 'counterparty_name', 'total_value', 'status', 'start_date', 'end_date'];
+    protected static allowedIncludes = ['organization', 'clauses'];
+    protected static allowedSearch   = ['title', 'counterparty_name'];
 
     // Columns hidden at the model level (always hidden)
     protected static $baseHiddenColumns = ['internal_notes'];

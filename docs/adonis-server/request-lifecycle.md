@@ -62,15 +62,15 @@ Both middleware classes set `ctx.organization` for downstream consumers.
 
 ### 4. Model Middleware
 
-If the model defines `$middleware` or `$middlewareActions`, those middleware names are applied to the appropriate routes during registration:
+If the model defines `routeMiddleware` or `middlewareActions`, those middleware names are applied to the appropriate routes during registration:
 
 ```ts title="app/models/post.ts"
 export default class Post extends compose(BaseModel, HasAgentCode) {
   // Applied to all routes for this model
-  static $middleware = ['throttle:60,1']
+  static routeMiddleware = ['throttle:60,1']
 
   // Applied only to specific actions
-  static $middlewareActions = {
+  static middlewareActions = {
     store: ['verified'],
     destroy: ['admin'],
   }
@@ -89,7 +89,7 @@ const modelClass = module.default    // The Lucid model class
 
 ### 6. Authorization
 
-The controller resolves the policy class from the model's static `$policy` property (if defined) and calls the appropriate policy method:
+The controller resolves the policy class from the model's static `policy` property (if defined) and calls the appropriate policy method:
 
 | Action | Policy Method | Arguments |
 |--------|--------------|-----------|
@@ -156,12 +156,12 @@ The response body contains the data array (for index endpoints) or a single obje
 
 ## Action Exclusion
 
-Models can opt out of specific routes using `$exceptActions`:
+Models can opt out of specific routes using `exceptActions`:
 
 ```ts title="app/models/setting.ts"
 export default class Setting extends compose(BaseModel, HasAgentCode) {
   // Only allow index and show -- no create, update, or delete
-  static $exceptActions = ['store', 'update', 'destroy', 'trashed', 'restore', 'forceDelete']
+  static exceptActions = ['store', 'update', 'destroy', 'trashed', 'restore', 'forceDelete']
 }
 ```
 
