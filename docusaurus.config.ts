@@ -14,8 +14,8 @@ const config: Config = {
   url: process.env.SITE_URL ?? 'https://agent-code.dev',
   baseUrl: process.env.BASE_URL ?? '/',
 
-  organizationName: 'startsoft-dev',
-  projectName: 'agentcode-docs',
+  organizationName: 'agentcode-dev',
+  projectName: 'docs',
 
   onBrokenLinks: 'throw',
 
