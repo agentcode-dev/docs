@@ -748,7 +748,7 @@ export default function Home(): ReactNode {
                 initial={{opacity: 0, y: 20}}
                 animate={{opacity: 1, y: 0}}
                 transition={{duration: 0.6, delay: 0.6}}>
-                <Link className="lp-btn-primary" to="/docs/server/getting-started">
+                <Link className="lp-btn-primary" to="/server/getting-started">
                   Get Started
                 </Link>
                 <Link className="lp-btn-secondary" href={GITHUB_URL}>
@@ -963,7 +963,7 @@ export default function Home(): ReactNode {
             </div>
             <div className="lp-blueprint-link">
               All from YAML — zero AI tokens.{' '}
-              <Link to="/docs/server/blueprint">Learn more &#8594;</Link>
+              <Link to="/server/blueprint">Learn more &#8594;</Link>
             </div>
           </FadeIn>
         </section>
@@ -1072,7 +1072,7 @@ export default function Home(): ReactNode {
             <h2>Stop writing boilerplate. Start shipping.</h2>
             <p>Install AgentCode and ship your API today — in Laravel, Rails, or AdonisJS.</p>
             <div className="lp-cta-buttons">
-              <Link className="lp-btn-primary" to="/docs/server/getting-started">
+              <Link className="lp-btn-primary" to="/server/getting-started">
                 Read the Docs
               </Link>
               <Link className="lp-btn-secondary" href={GITHUB_URL}>

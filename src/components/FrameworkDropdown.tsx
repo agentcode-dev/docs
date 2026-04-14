@@ -40,16 +40,16 @@ const categories: FrameworkCategory[] = [
   {
     label: 'Server',
     items: [
-      { id: 'laravel', label: 'Laravel', icon: LaravelIcon, href: '/docs/server/getting-started' },
-      { id: 'rails', label: 'Rails', icon: RailsIcon, href: '/docs/rails/getting-started' },
-      { id: 'adonis', label: 'AdonisJS', icon: AdonisIcon, href: '/docs/adonis-server/getting-started' },
+      { id: 'laravel', label: 'Laravel', icon: LaravelIcon, href: '/server/getting-started' },
+      { id: 'rails', label: 'Rails', icon: RailsIcon, href: '/rails/getting-started' },
+      { id: 'adonis', label: 'AdonisJS', icon: AdonisIcon, href: '/adonis-server/getting-started' },
       { id: 'django', label: 'Django', icon: DjangoIcon, comingSoon: true },
     ],
   },
   {
     label: 'Client',
     items: [
-      { id: 'react', label: 'React', icon: ReactIcon, href: '/docs/react/getting-started' },
+      { id: 'react', label: 'React', icon: ReactIcon, href: '/react/getting-started' },
     ],
   },
 ];

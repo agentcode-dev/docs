@@ -1,7 +1,7 @@
 ---
 sidebar_position: 0
 title: Introduction
-slug: /
+slug: /intro
 ---
 
 # What is AgentCode?

@@ -9,7 +9,7 @@ Full CRUD parity with the web client. Same API, native execution.
 
 ## Available Hooks
 
-All hooks have identical signatures to the [React Client hooks](/docs/react/crud-hooks):
+All hooks have identical signatures to the [React Client hooks](../react/crud-hooks):
 
 ### Query Hooks
 

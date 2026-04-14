@@ -28,7 +28,7 @@ const config: Config = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
-        docsRouteBasePath: '/docs',
+        docsRouteBasePath: '/',
         indexBlog: false,
       },
     ],
@@ -44,8 +44,9 @@ const config: Config = {
       'classic',
       {
         docs: {
+          routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/startsoft-dev/agentcode-docs/tree/main/',
+          editUrl: 'https://github.com/agentcode-dev/docs/tree/main/',
         },
         blog: false,
         theme: {
@@ -86,16 +87,16 @@ const config: Config = {
         {
           title: 'Servers',
           items: [
-            { label: 'Laravel Server', to: '/docs/server/getting-started' },
-            { label: 'Rails Server', to: '/docs/rails/getting-started' },
-            { label: 'AdonisJS Server', to: '/docs/adonis-server/getting-started' },
+            { label: 'Laravel Server', to: '/server/getting-started' },
+            { label: 'Rails Server', to: '/rails/getting-started' },
+            { label: 'AdonisJS Server', to: '/adonis-server/getting-started' },
           ],
         },
         {
           title: 'Clients',
           items: [
-            { label: 'React Client', to: '/docs/react/getting-started' },
-            { label: 'React Native', to: '/docs/react-native/getting-started' },
+            { label: 'React Client', to: '/react/getting-started' },
+            { label: 'React Native', to: '/react-native/getting-started' },
           ],
         },
         {

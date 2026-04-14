@@ -97,7 +97,7 @@ When a user submits fields they are not permitted to set, the API returns a **40
 If the permitted fields pass but fail format validation, the API returns a **422 Unprocessable Entity** with field-level errors (see [Error Response Format](#error-response-format) below).
 
 :::tip
-For full documentation on attribute permissions, including `permitted_attributes_for_show()` and `hidden_attributes_for_show()`, see [Policies — Attribute Permissions](/docs/rails/policies#attribute-permissions).
+For full documentation on attribute permissions, including `permitted_attributes_for_show()` and `hidden_attributes_for_show()`, see [Policies — Attribute Permissions](./policies#attribute-permissions).
 :::
 
 ## Error Response Format

@@ -43,7 +43,7 @@ class Post extends Model
 }
 ```
 
-Which fields each role can create or update is defined on the policy. See [Policies — Attribute Permissions](/docs/server/policies#attribute-permissions).
+Which fields each role can create or update is defined on the policy. See [Policies — Attribute Permissions](./policies#attribute-permissions).
 
 :::info
 Validation runs automatically. You do not need to call any validation method yourself -- AgentCode intercepts the request before the data reaches your model.
@@ -111,7 +111,7 @@ When a user submits fields they are not permitted to set, the API returns a **40
 If the permitted fields pass but fail format validation, the API returns a **422 Unprocessable Entity** with field-level errors (see [Error Response Format](#error-response-format) below).
 
 :::tip
-For full documentation on attribute permissions, including `permittedAttributesForShow()` and `hiddenAttributesForShow()`, see [Policies — Attribute Permissions](/docs/server/policies#attribute-permissions).
+For full documentation on attribute permissions, including `permittedAttributesForShow()` and `hiddenAttributesForShow()`, see [Policies — Attribute Permissions](./policies#attribute-permissions).
 :::
 
 ## Custom Error Messages
